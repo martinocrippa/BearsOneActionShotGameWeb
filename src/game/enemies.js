@@ -15,7 +15,7 @@ const VIEWS = ['f', 'fq', 's', 'bq', 'b'];
 const rand = (a, b) => a + Math.random() * (b - a);
 // An opponent Claude Design has drawn, but not yet in this pose: show its closest drawn pose (+ an overlay), so it
 // still looks like itself instead of a coded stand-in.
-const POSE_FALLBACK = { legato: { pose: 'panciaPiena', overlay: 'lacci' }, defeat: { pose: 'pain' } };
+const POSE_FALLBACK = { legato: { pose: 'panciaPiena', overlay: 'lacci' }, nanna: { pose: 'stordito', overlay: 'ciuccio' }, defeat: { pose: 'pain' } };
 
 export class Enemy {
   constructor(game, ent) {

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512" style="display: block" role="img" aria-label="Papero addormentato col ciuccio, elmetto sugli occhi, frame 2">
+<g stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+<path d="M238 470 L218 478 M274 470 L296 479" fill="none" stroke-width="8"/><path d="M238 470 L218 478 M274 470 L296 479" fill="none" stroke="#FF5A1F" stroke-width="3.5"/>
+<path d="M206 486 L220 472 L228 486 C222 490 212 490 206 486 Z M288 486 L296 472 L310 486 C304 490 294 490 288 486 Z" fill="#FF5A1F" stroke-width="4"/>
+<ellipse cx="256" cy="437.0" rx="47.333333333333336" ry="48.0" fill="#FFD400" stroke-width="5"/>
+<path d="M276 481.0 l10 -14 M287 475.0 l9 -13 M296 465.0 l7 -10" fill="none" stroke-width="2"/>
+<path d="M214 417.0 C196 431.0 192 461.0 206 477.0 C214 467.0 222 449.0 226 429.0 Z" fill="#FFD400" stroke-width="4.5"/><path d="M202 447.0 l10 4 M204 461.0 l10 2" fill="none" stroke-width="2.5"/>
+<path d="M298 417.0 C316 431.0 320 461.0 306 477.0 C298 467.0 290 449.0 286 429.0 Z" fill="#FFD400" stroke-width="4.5"/><path d="M310 447.0 l-10 4 M308 461.0 l-10 2" fill="none" stroke-width="2.5"/>
+<g transform="rotate(12 250 393.0)">
+<path d="M214 367.0 C208 339.0 226 321.0 250 321.0 C274 321.0 292 339.0 286 367.0 C280 383.0 266 391.0 250 391.0 C234 391.0 220 383.0 214 367.0 Z" fill="#FFD400" stroke-width="5"/>
+<path d="M262 389.0 l8 -11 M272 385.0 l8 -11 M280 379.0 l7 -10" fill="none" stroke-width="2"/>
+<path d="M226 355.0 C230 362.0 239 362.0 243 355.0" fill="none" stroke-width="3.5"/>
+<path d="M258 355.0 C262 362.0 271 362.0 275 355.0" fill="none" stroke-width="3.5"/>
+<g transform="rotate(-10 250 349.0)">
+<path d="M202 351.0 C200 309.0 226 291.0 250 291.0 C274 291.0 300 309.0 298 351.0 C276 343.0 224 343.0 202 351.0 Z" fill="#9C968A" stroke-width="5"/>
+<path d="M194 353.0 C230 339.0 270 339.0 306 353.0" fill="none" stroke-width="11"/><path d="M194 353.0 C230 339.0 270 339.0 306 353.0" fill="none" stroke="#9C968A" stroke-width="6"/>
+<path d="M224 307.0 C232 301.0 242 299.0 250 299.0" fill="none" stroke="#F4ECD8" stroke-width="3"/>
+<path d="M276 329.0 l7 -10 M282 339.0 l7 -10 M286 319.0 l6 -8" fill="none" stroke-width="2"/>
+<path d="M256 317.0 C256 309.0 272 309.0 272 317.0 Z" fill="#6B4226" stroke-width="2.5"/><path d="M258 317.0 C258 327.0 264 332.0 264 332.0 C264 332.0 270 327.0 270 317.0 Z" fill="#D4A017" stroke-width="2.5"/>
+</g>
+<path d="M228 369.0 C236 363.0 266 363.0 274 369.0 C268 377.0 258 379.0 250 379.0 C242 379.0 232 377.0 228 369.0 Z" fill="#FF5A1F" stroke-width="4"/>
+<circle cx="242" cy="369.0" r="1.8" fill="#111" stroke="none"/><circle cx="258" cy="369.0" r="1.8" fill="#111" stroke="none"/>
+<path d="M232 393.0 C242 401.0 260 401.0 272 391.0 C268 403.0 256 407.0 250 407.0 C242 407.0 234 401.0 232 393.0 Z" fill="#FF5A1F" stroke-width="4"/>
+</g>
+<g transform="translate(255.2 393.0) rotate(8) scale(1.0)" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -4 C-17 -12 -8 -14 0 -11 C8 -14 17 -12 17 -4 C17 6 8 10 0 8 C-8 10 -17 6 -17 -4 Z" fill="#FF8FB3" stroke-width="3.5"/>
+<path d="M-12 -6 C-9 -10 -4 -10 -2 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="0" cy="-2" r="5" fill="#7FD0F0" stroke-width="2.8"/>
+<path d="M-8 8 C-10 20 10 20 8 8" fill="none" stroke-width="7"/>
+<path d="M-8 8 C-10 20 10 20 8 8" fill="none" stroke="#7FD0F0" stroke-width="3.2"/>
+</g>
+<path d="M271.2 397.0 C273.2 407.0 271.2 415.0 273.2 421.0" fill="none" stroke="#BFE3F5" stroke-width="2.2"/><path d="M273.2 420.0 C269.2 425.0 273.2 430.0 276.2 427.0 C278.2 424.0 275.2 421.0 273.2 420.0 Z" fill="#BFE3F5" stroke-width="1.6"/>
+</g>
+</svg>

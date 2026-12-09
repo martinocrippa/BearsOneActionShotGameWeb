@@ -891,17 +891,6 @@
   "source": "code"
  },
  {
-  "key": "decor/boa",
-  "path": "decor/boa.svg",
-  "w": 512,
-  "h": 512,
-  "anchor": [
-   256,
-   488
-  ],
-  "source": "code"
- },
- {
   "key": "decor/betulla",
   "path": "decor/betulla.svg",
   "w": 512,
@@ -911,6 +900,17 @@
    488
   ],
   "source": "zip"
+ },
+ {
+  "key": "decor/boa",
+  "path": "decor/boa.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
  },
  {
   "key": "decor/campanile",
@@ -1991,6 +1991,28 @@
   "source": "zip"
  },
  {
+  "key": "enemies/cinghialotto/nanna_f_1",
+  "path": "enemies/cinghialotto/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/cinghialotto/nanna_f_2",
+  "path": "enemies/cinghialotto/nanna_f_2.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
   "key": "enemies/cinghialotto/pain_f_1",
   "path": "enemies/cinghialotto/pain_f_1.svg",
   "w": 512,
@@ -2387,6 +2409,28 @@
   "source": "zip"
  },
  {
+  "key": "enemies/donnola/nanna_f_1",
+  "path": "enemies/donnola/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/donnola/nanna_f_2",
+  "path": "enemies/donnola/nanna_f_2.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
   "key": "enemies/donnola/pain_f_1",
   "path": "enemies/donnola/pain_f_1.svg",
   "w": 512,
@@ -2774,6 +2818,28 @@
  {
   "key": "enemies/gallo/legato_f_1",
   "path": "enemies/gallo/legato_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/gallo/nanna_f_1",
+  "path": "enemies/gallo/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/gallo/nanna_f_2",
+  "path": "enemies/gallo/nanna_f_2.svg",
   "w": 512,
   "h": 512,
   "anchor": [
@@ -3597,6 +3663,28 @@
   "source": "zip"
  },
  {
+  "key": "enemies/oca/nanna_f_1",
+  "path": "enemies/oca/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/oca/nanna_f_2",
+  "path": "enemies/oca/nanna_f_2.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
   "key": "enemies/oca/pain_f_1",
   "path": "enemies/oca/pain_f_1.svg",
   "w": 512,
@@ -3720,6 +3808,28 @@
  {
   "key": "enemies/papero/legato_f_1",
   "path": "enemies/papero/legato_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/papero/nanna_f_1",
+  "path": "enemies/papero/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/papero/nanna_f_2",
+  "path": "enemies/papero/nanna_f_2.svg",
   "w": 512,
   "h": 512,
   "anchor": [
@@ -3896,6 +4006,28 @@
  {
   "key": "enemies/puzzola/legato_f_1",
   "path": "enemies/puzzola/legato_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/puzzola/nanna_f_1",
+  "path": "enemies/puzzola/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/puzzola/nanna_f_2",
+  "path": "enemies/puzzola/nanna_f_2.svg",
   "w": 512,
   "h": 512,
   "anchor": [
@@ -4301,6 +4433,28 @@
   "source": "zip"
  },
  {
+  "key": "enemies/scoiattolo/nanna_f_1",
+  "path": "enemies/scoiattolo/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/scoiattolo/nanna_f_2",
+  "path": "enemies/scoiattolo/nanna_f_2.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
   "key": "enemies/scoiattolo/pain_f_1",
   "path": "enemies/scoiattolo/pain_f_1.svg",
   "w": 512,
@@ -4688,6 +4842,28 @@
  {
   "key": "enemies/volpe/legato_f_1",
   "path": "enemies/volpe/legato_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/volpe/nanna_f_1",
+  "path": "enemies/volpe/nanna_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "zip"
+ },
+ {
+  "key": "enemies/volpe/nanna_f_2",
+  "path": "enemies/volpe/nanna_f_2.svg",
   "w": 512,
   "h": 512,
   "anchor": [
@@ -6171,6 +6347,17 @@
   "source": "zip"
  },
  {
+  "key": "items/spCiucci",
+  "path": "items/spCiucci.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   240
+  ],
+  "source": "code"
+ },
+ {
   "key": "items/spFizz",
   "path": "items/spFizz.png",
   "w": 256,
@@ -6217,17 +6404,6 @@
  {
   "key": "items/spVanga",
   "path": "items/spVanga.svg",
-  "w": 256,
-  "h": 256,
-  "anchor": [
-   128,
-   240
-  ],
-  "source": "code"
- },
- {
-  "key": "items/spCiucci",
-  "path": "items/spCiucci.svg",
   "w": 256,
   "h": 256,
   "anchor": [
@@ -6477,6 +6653,39 @@
    128
   ],
   "source": "zip"
+ },
+ {
+  "key": "projectiles/ciuccio/fly_f_1",
+  "path": "projectiles/ciuccio/fly_f_1.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
+ },
+ {
+  "key": "projectiles/ciuccio/fly_f_2",
+  "path": "projectiles/ciuccio/fly_f_2.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
+ },
+ {
+  "key": "projectiles/ciuccio/splat_f_1",
+  "path": "projectiles/ciuccio/splat_f_1.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
  },
  {
   "key": "projectiles/confetti/fly_f_1",
@@ -6906,39 +7115,6 @@
    128
   ],
   "source": "zip"
- },
- {
-  "key": "projectiles/ciuccio/fly_f_1",
-  "path": "projectiles/ciuccio/fly_f_1.svg",
-  "w": 256,
-  "h": 256,
-  "anchor": [
-   128,
-   128
-  ],
-  "source": "code"
- },
- {
-  "key": "projectiles/ciuccio/fly_f_2",
-  "path": "projectiles/ciuccio/fly_f_2.svg",
-  "w": 256,
-  "h": 256,
-  "anchor": [
-   128,
-   128
-  ],
-  "source": "code"
- },
- {
-  "key": "projectiles/ciuccio/splat_f_1",
-  "path": "projectiles/ciuccio/splat_f_1.svg",
-  "w": 256,
-  "h": 256,
-  "anchor": [
-   128,
-   128
-  ],
-  "source": "code"
  },
  {
   "key": "projectiles/zuppa/fly_f_1",
@@ -9027,6 +9203,39 @@
   "source": "zip"
  },
  {
+  "key": "weapons/sparaciucci/fire_1",
+  "path": "weapons/sparaciucci/fire_1.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
+  "key": "weapons/sparaciucci/fire_2",
+  "path": "weapons/sparaciucci/fire_2.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
+  "key": "weapons/sparaciucci/idle_1",
+  "path": "weapons/sparaciucci/idle_1.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
   "key": "weapons/sparaconfetti/fire_1",
   "path": "weapons/sparaconfetti/fire_1.svg",
   "w": 1024,
@@ -9150,39 +9359,6 @@
  {
   "key": "weapons/vanga/idle_1",
   "path": "weapons/vanga/idle_1.svg",
-  "w": 1024,
-  "h": 512,
-  "anchor": [
-   512,
-   512
-  ],
-  "source": "code"
- },
- {
-  "key": "weapons/sparaciucci/idle_1",
-  "path": "weapons/sparaciucci/idle_1.svg",
-  "w": 1024,
-  "h": 512,
-  "anchor": [
-   512,
-   512
-  ],
-  "source": "code"
- },
- {
-  "key": "weapons/sparaciucci/fire_1",
-  "path": "weapons/sparaciucci/fire_1.svg",
-  "w": 1024,
-  "h": 512,
-  "anchor": [
-   512,
-   512
-  ],
-  "source": "code"
- },
- {
-  "key": "weapons/sparaciucci/fire_2",
-  "path": "weapons/sparaciucci/fire_2.svg",
   "w": 1024,
   "h": 512,
   "anchor": [
