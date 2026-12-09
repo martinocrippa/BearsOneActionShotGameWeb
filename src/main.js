@@ -15,6 +15,7 @@ import { createHud } from './ui/hud.js';
 import { createWeaponView } from './ui/weaponView.js';
 import { createScreens } from './ui/screens.js';
 import { preloadCover } from './ui/flyer.js';
+import './ui/touch.js';
 import { SweetShot } from './bonus/sweetshot.js';
 import { BONUS_LEVELS } from '../data/bonus.js';
 import { TractorRace } from './race/race.js';

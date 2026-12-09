@@ -38,6 +38,8 @@ In due chi spara non gira più l'orso: spara e cambia arma, mentre chi guida si 
 
 Nei menu bastano frecce, `INVIO` e `ESC`.
 
+**Su cellulare e tablet** (in orizzontale) compaiono dei pulsanti sullo schermo: a sinistra la croce per andare avanti e indietro e girarsi, a destra **FIRE**, **JUMP** e il cambio arma, in alto la pausa. Nei menu basta toccare. Se al tablet è attaccata una tastiera, i pulsanti spariscono appena si preme un tasto.
+
 ## Cosa c'è dentro
 
 ![La neve](docs/neve.png)
