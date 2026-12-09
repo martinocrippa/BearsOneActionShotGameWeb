@@ -40,6 +40,7 @@ export class Game {
     this.paused = true;
     this.cheats = createCheatReader(CHEATS);
     this.time = 0;
+    this.jumpT = -Infinity; // when the bear last took off (a jump against a race vehicle asks for its race)
     this.warned = new Set(); // one-time hints already shown
     this.hud.mud(false);
     this.hud.trapped(null);
@@ -275,7 +276,7 @@ export class Game {
     const floor = Math.max(floorUnder(this.level, p.x, p.z, p.r * 0.6), roof);
     p.onTop = roof > -Infinity && p.y <= roof + 0.05 ? roof : null;
     const ceil = ceilingOver(this.level, p.x, p.z, p.r * 0.6);
-    if (stepVertical(p, mv.jump, JUMP_SPEED * Math.sqrt(this.bear.jump), floor, ceil, dt)) play('whoosh');
+    if (stepVertical(p, mv.jump, JUMP_SPEED * Math.sqrt(this.bear.jump), floor, ceil, dt)) { play('whoosh'); this.jumpT = this.time; }
 
     // Mud and water: the bear sinks to the knees (lower view, weapon lower), it squelches at every step and a
     // band covers the bottom of the screen. Sleepy floors (mud) flash lightly, like DOOM's toxic slime.

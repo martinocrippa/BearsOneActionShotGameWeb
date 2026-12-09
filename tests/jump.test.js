@@ -57,7 +57,8 @@ test('JUMP pressed just after walking off an edge (or down a step) still jumps, 
 // Every jump of every level, for every bear, at the Pi's frame rate and a fast monitor's: pressed against the step
 // or a little before it, the bear gets up. (Pressed much earlier, the jumpiest bear may fly over a narrow ledge.)
 // Known exception, left to the owner: the boat of E1M7 (a round roof 2.4 m wide, 5 cm over a step): the jumpiest
-// bear, pressing a little early at 30 fps, flies over it.
+// bear, pressing a little early at 30 fps, flies over it. A jump against it asks for the BOAT RACE anyway
+// (checkRace in src/game/level-logic.js).
 const KNOWN = new Set(['E1M7 piccolo barca']);
 const load = d => parseLevel(readFileSync(new URL(`../levels/${d.file}`, import.meta.url), 'utf8'), d.legend);
 for (const d of [...DEFS, training]) {

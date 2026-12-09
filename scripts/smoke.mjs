@@ -142,8 +142,22 @@ const opened = await bonusDoor();
 check(opened.open && opened.found, 'the hidden bonus door opens at a touch');
 await shot('12b-bonus-open');
 
-await game(() => { window.__orsi.tractorRace(); });
+// one jump against the tractor (not up on it) asks for the race
+const placed = await game(() => {
+  const g = window.__orsi.game, p = g.player, t = g.decor.find(d => d.id === 'trattore');
+  // beside it, on an open side, facing it
+  for (const [sx, sz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+    const x = t.x + sx * (t.r + 0.6), z = t.z + sz * (t.r + 0.6), c = g.level.at(Math.floor(x / 2), Math.floor(z / 2));
+    if (c && !c.wall && Math.abs(c.h - (t.y || 0)) < 0.1) { Object.assign(p, { x, z, y: c.h, vy: 0, yaw: Math.atan2(sx, sz) }); return true; }
+  }
+  return false;
+});
+check(placed, 'a place beside the tractor');
+await wait(600);
+await page.keyboard.down('Enter'); await wait(300); await page.keyboard.up('Enter');
 await page.waitForSelector('button[data-v="go"]', { timeout: 20000 });
+check(await page.evaluate(() => document.body.innerText.includes('TRACTOR RACE?')), 'a jump against the tractor asks "TRACTOR RACE?"');
+await shot('12c-tractor-jump-ask');
 await page.click('button[data-v="go"]'); // TRACTOR RACE? LET'S RACE!
 await page.waitForSelector('button[data-v="go"]', { timeout: 20000 });
 await page.click('button[data-v="go"]'); // the race's card

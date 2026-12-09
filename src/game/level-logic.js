@@ -70,10 +70,17 @@ export const levelMethods = {
 
   // ---------- the RACES (the easter eggs, data/race.js: tractors, boats) ----------
   // Standing a moment on a vehicle (`race: '<id>'` in DECOR: a tractor's roof, a boat) asks for its race; once per
-  // climb: the bear has to get down and up again to be asked again.
+  // climb: the bear has to get down and up again to be asked again. Jumping against it asks too, at once: the
+  // children could not always get up there (the jumpiest bear flies over the boat).
   checkRace(dt) {
     const p = this.player;
     const ride = p.onTop !== null && p.onGround && this.decor.find(d => raceOf(DECOR[d.id]?.race) && Math.hypot(p.x - d.x, p.z - d.z) < d.r + 0.4);
+    const bump = !ride && this.time - (this.jumpT ?? -Infinity) < 0.3
+      && this.decor.find(d => raceOf(DECOR[d.id]?.race) && Math.hypot(p.x - d.x, p.z - d.z) < d.r + p.r + 0.4);
+    if (bump) {
+      if (!this.raceAsked && this.callbacks.onRace && !this.trick?.holds) { this.raceAsked = true; this.callbacks.onRace(raceOf(DECOR[bump.id].race).id); }
+      return;
+    }
     if (!ride) { this.raceT = 0; if (p.onGround) this.raceAsked = false; return; }
     if (this.raceAsked || !this.callbacks.onRace || this.trick?.holds) return;
     this.raceT = (this.raceT || 0) + dt;
