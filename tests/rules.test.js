@@ -71,16 +71,17 @@ test('password round-trips the progress and rejects typos', () => {
   assert.equal(decodePassword('ciao'), null);
 });
 
-test('alone the arrows turn and A/D dodge; in two the driver dodges with the arrows and the shooter turns with A/D', async () => {
+test('the arrows turn and A/D dodge; in two the driver turns too and the shooter (A/D, SPACE) never moves the bear', async () => {
   const { readMove } = await import('../src/game/input.js');
   const fake = (...codes) => ({ isDown: c => codes.includes(c), any: (...cs) => cs.some(c => codes.includes(c)) });
   assert.deepEqual(readMove(fake('ArrowUp', 'ArrowLeft'), 'solo'), { f: 1, strafe: 0, turn: -1, jump: false });
-  assert.deepEqual(readMove(fake('ArrowUp', 'ArrowLeft'), 'coop'), { f: 1, strafe: -1, turn: 0, jump: false });
+  assert.deepEqual(readMove(fake('ArrowUp', 'ArrowLeft'), 'coop'), { f: 1, strafe: 0, turn: -1, jump: false });
   assert.deepEqual(readMove(fake('KeyD', 'AltRight'), 'solo'), { f: 0, strafe: 1, turn: 0, jump: true });
   assert.equal(readMove(fake('Enter'), 'coop').jump, true);
-  assert.deepEqual(readMove(fake('KeyD', 'Space'), 'coop'), { f: 0, strafe: 0, turn: 1, jump: false });
-  // alone, SHIFT + arrows dodge instead of turning
+  assert.deepEqual(readMove(fake('KeyD', 'Space'), 'coop'), { f: 0, strafe: 0, turn: 0, jump: false });
+  // SHIFT + arrows dodge instead of turning, alone and in two
   assert.deepEqual(readMove(fake('ShiftLeft', 'ArrowRight'), 'solo'), { f: 0, strafe: 1, turn: 0, jump: false });
+  assert.deepEqual(readMove(fake('ShiftRight', 'ArrowLeft', 'KeyD'), 'coop'), { f: 0, strafe: -1, turn: 0, jump: false });
 });
 
 test('hot chocolate takes a third of every hit until it runs out', () => {

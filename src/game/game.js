@@ -337,7 +337,7 @@ export class Game {
     this.trick?.update(dt);
     p.cooldown -= dt; p.hurtT -= dt; p.grinT -= dt; p.fireFaceT -= dt; p.shakeT -= dt; p.pushT -= dt;
     this.weatherDt = (this.weatherDt || 0) + dt;
-    if (this.input.firing) this.tryFire(dt); else p.charge = 0;
+    this.tryFire(dt, this.input.firing); // a B.F.G. charge, once started, fires even if the trigger is let go
     this.updatePaths(dt);
     for (const e of this.enemies) e.update(dt);
     this.updateProjectiles(dt);

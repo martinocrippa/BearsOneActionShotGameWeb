@@ -6,7 +6,7 @@ import { DECOR, KEYS } from '../../data/items.js';
 
 export const RUN_SPEED = 7;
 export const PROJECTILE_CANVAS = 256; // projectiles and splats: 256×256, centred (Claude Design delivery)
-export const JUMP_SPEED = 7.4;
+export { JUMP_SPEED } from '../core/physics.js';
 export const TURN_SPEED = 2.4;
 // Canvas size of the placeholder decor drawings (real drawings bring their own size).
 export const DECOR_CANVAS = { abete: [512, 1024], betulla: [512, 1024], cespuglio: [512, 256], funghi: [256, 256], cartello: [256, 512], porta_rigori: [1024, 512], palo_giostra: [256, 768] };

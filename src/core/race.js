@@ -1,9 +1,13 @@
-// TRACTOR RACE, the rules and the maths (no three.js: tested in Node, tests/race.test.js). The track is a closed
-// Catmull-Rom curve through data/race.js `path`, sampled every STEP metres; a tractor is a point with a heading and a
-// speed that climbs and rolls down the hills; the others follow the track with their own lane and dodge the bales.
+// The RACES (tractors, boats), the rules and the maths (no three.js: tested in Node, tests/race.test.js). Every
+// function takes the race's definition (data/race.js; the track carries it in `track.def`). The track is a closed
+// Catmull-Rom curve through its `path`, sampled every STEP metres; a vehicle (a "tractor" here, whatever it is) is a
+// point with a heading and a speed that climbs and rolls down the hills; the others follow the track with their own
+// lane and dodge the obstacles in the way (`bales`: round bales, buoys, rocks).
 // Headings are the game's: forward = (−sin yaw, −cos yaw), steering right makes the yaw smaller.
 import { RACE } from '../../data/race.js';
 
+/** A race's definition (data/race.js RACES): what the tractors' has, and what only the boats' needs.
+    @typedef {typeof RACE & { bob?: number, sink?: number, banks?: string, groundTint?: number }} RaceDef */
 /** A point of the track: where (x, z), its unit tangent (tx, tz), metres from the start line (s), how it bends
     (radians per metre, > 0 to the right).
     @typedef {{ x: number, z: number, s: number, tx: number, tz: number, bend: number }} Sample */
@@ -14,7 +18,7 @@ import { RACE } from '../../data/race.js';
 
 export const STEP = 2;            // metres between two samples of the track
 export const TRACTOR_R = 1.3;     // a tractor's collision radius
-export const BALE_R = 0.95;       // a round bale's
+export const BALE_R = 0.95;       // an obstacle's (a round bale, a buoy, a rock)
 const ACCEL = 4.5, BRAKE = 9, COAST = 2.2, REVERSE = 4, TURN = 1.25, GRAVITY = 9.8;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -30,6 +34,7 @@ function catmull(p0, p1, p2, p3, t) {
 
 // The hills of the field (metres above the start line).
 export function heightAt(x, z, def = RACE) {
+  if (!def.hills.length) return 0; // the river is flat
   let h = 0;
   for (const [a, kx, kz, p] of def.hills) h += a * Math.sin(x * kx + p) * Math.cos(z * kz - 0.7 * p);
   const [x0, z0] = def.path[0];
@@ -37,7 +42,8 @@ export function heightAt(x, z, def = RACE) {
 }
 
 /** The track: samples every STEP metres { x, z, tx, tz (unit tangent), s (metres from the start line) }, its length,
-    the bales (in the way and along the edges) and where each tractor starts. */
+    the obstacles (`bales`: in the way and along the edges, each with its drawing `id`; `solid` = vehicles bump into
+    it) and where each vehicle starts. */
 export function buildTrack(def = RACE) {
   const P = def.path, n = P.length, dense = [];
   for (let i = 0; i < n; i++) {
@@ -72,7 +78,8 @@ export function buildTrack(def = RACE) {
   // a point `side` metres right of the middle at distance s (right = the tangent turned clockwise, seen from above)
   track.point = (s, side = 0) => { const c = track.at(s); return { x: c.x - c.tz * side, z: c.z + c.tx * side, c }; };
 
-  const bales = def.bales.map(([f, side]) => ({ ...track.point(f * length, side), side, s: f * length, inTrack: true }));
+  const props = def.props, inIds = props.inTrack, edgeId = props.edge, edgeSolid = props.edgeSolid !== false;
+  const bales = def.bales.map(([f, side], k) => ({ ...track.point(f * length, side), side, s: f * length, inTrack: true, solid: true, id: inIds[k % inIds.length] }));
   const { straight, curve, out } = def.edgeBales;
   for (let s = 20, last = { l: -1e9, r: -1e9 }; s < length - 12; s += step) {
     const b = track.at(s).bend;
@@ -83,7 +90,7 @@ export function buildTrack(def = RACE) {
       if (s - last[side] < gap) continue;
       last[side] = s;
       const off = (def.width / 2 + out) * (side === 'r' ? 1 : -1);
-      bales.push({ ...track.point(s, off), side: off, s, inTrack: false });
+      bales.push({ ...track.point(s, off), side: off, s, inTrack: false, solid: edgeSolid, id: edgeId });
     }
   }
   for (const b of bales) delete b.c;
@@ -123,12 +130,12 @@ export function driveTractor(t, ctl, dt, track, { assist = 0, bales = track.bale
   const fx = -Math.sin(t.yaw), fz = -Math.cos(t.yaw);
   // the slope along the way: climbing slows down, rolling down speeds up
   const slope = (heightAt(t.x + fx, t.z + fz, track.def) - heightAt(t.x - fx, t.z - fz, track.def)) / 2;
-  const top = t.maxSpeed * (t.offTrack ? track.def.grass ?? 0.75 : 1);
+  const top = t.maxSpeed * (t.offTrack ? track.def.offTrack ?? 0.75 : 1);
   if (ctl.gas) t.speed += ACCEL * dt * (t.speed < 0 ? 2 : 1);
   else if (ctl.brake) t.speed -= (t.speed > 0 ? BRAKE : ACCEL * 0.6) * dt;
   else t.speed -= Math.sign(t.speed) * Math.min(Math.abs(t.speed), COAST * dt);
   t.speed -= GRAVITY * slope * 0.35 * dt;
-  if (t.speed > top) t.speed = Math.max(top, t.speed - 7 * dt); // off the track the grass holds it back
+  if (t.speed > top) t.speed = Math.max(top, t.speed - 7 * dt); // off the track the grass (the reeds) holds it back
   t.speed = clamp(t.speed, -REVERSE, t.maxSpeed * 1.15);
   t.steer += (clamp(ctl.steer, -1, 1) - t.steer) * Math.min(1, dt * 8);
   const grip = clamp(Math.abs(t.speed) / 4, 0, 1) * Math.sign(t.speed || 1);
@@ -141,6 +148,7 @@ export function driveTractor(t, ctl, dt, track, { assist = 0, bales = track.bale
   t.z += -Math.cos(t.yaw) * t.speed * dt;
   let hit = null;
   for (const b of bales) {
+    if (b.solid === false) continue; // reeds: the boats go through them
     const dx = t.x - b.x, dz = t.z - b.z, d = Math.hypot(dx, dz), min = TRACTOR_R + BALE_R;
     if (d >= min || d === 0) continue;
     const nx = dx / d, nz = dz / d;

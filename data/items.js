@@ -34,6 +34,8 @@ export const ITEMS = {
   spTorte: { name: 'Lancia-torte', weapon: 'lanciatorte', ammo: 'torte', amount: 12, msg: 'YOU GOT THE PIE CATAPULT! (0)', sound: 'weapon', fit: 0.6 },
   // the TRACTOR RACE's prize for the winner (data/race.js): a weapon without sweets
   spVanga: { name: 'Vanga d\'oro', weapon: 'vanga', msg: 'YOU WON THE GOLDEN SPADE! (0)', sound: 'weapon', fit: 0.9 },
+  // the BOAT RACE's prize for the winner (data/race.js): the pacifier blaster, endless pacifiers
+  spCiucci: { name: 'Sparaciucci', weapon: 'sparaciucci', msg: 'YOU WON THE PACIFIER BLASTER! (0)', sound: 'weapon', fit: 0.6 },
   acqua: { name: 'Secchiello d\'acqua', ammo: 'acqua', amount: 60, msg: 'A bucket of water.', sound: 'pickup', fit: 0.5 },
   palloni: { name: 'Retina di palloni', ammo: 'palloni', amount: 6, msg: 'A net of footballs.', sound: 'pickup', fit: 0.55 },
   torte: { name: 'Vassoio di torte', ammo: 'torte', amount: 4, msg: 'A tray of cream pies.', sound: 'pickup', fit: 0.5 },
@@ -67,7 +69,7 @@ ITEMS.ghianda.fit = 0.65;
 // (cars, tractors: a roof or a bonnet; only where the ceiling leaves room for the bear's head),
 // `pop` = it bursts into confetti when the bear hits it, like DOOM's barrels: opponents within `radius` metres get
 // up to `damage` (the confetti effect: puffed-up cheeks), and other poppers nearby burst too.
-// `race` = standing on its roof asks for the TRACTOR RACE (the easter egg, data/race.js).
+// `race` = standing on it asks for the race with that id (the easter eggs, data/race.js RACES: 'tractors', 'boats').
 export const DECOR = {
   // E1M1 forest
   abete: { r: 0.6, h: 5.5 },
@@ -82,7 +84,7 @@ export const DECOR = {
   canne: { r: 0, h: 2.2, color: '#8cc85a' },
   balla: { r: 0.7, h: 1.2, color: '#e2c060' },
   pozzo: { r: 0.8, h: 2, color: '#a8503c' },
-  trattore: { r: 1.2, h: 2.4, top: 1.8, color: '#e3262b', race: true }, // its roof asks for the TRACTOR RACE (data/race.js)
+  trattore: { r: 1.2, h: 2.4, top: 1.8, color: '#e3262b', race: 'tractors' }, // its roof asks for the TRACTOR RACE (data/race.js)
   albero_autunno: { r: 0.5, h: 6, color: '#c27a2e' },
   panchina: { r: 0.6, h: 0.9, color: '#8b5a36' },
   cestino: { r: 0.3, h: 1, color: '#3f6b32', pop: { radius: 2.5, damage: 70 } },
@@ -127,7 +129,8 @@ export const DECOR = {
   pioppo: { r: 0.5, h: 8, color: '#e0a33a' },
   ciminiera: { r: 1.2, h: 16, color: '#e3262b' },
   lampione_ferro: { r: 0.25, h: 4, color: '#3a3a3a' },
-  barca: { r: 1.2, h: 1.2, color: '#8b5a36' },
+  barca: { r: 1.2, h: 1.2, top: 0.7, color: '#8b5a36', race: 'boats' }, // jumped into, it asks for the BOAT RACE (data/race.js)
+  boa: { r: 0.5, h: 1.1, color: '#ff7a12' }, // a river buoy: the BOAT RACE's obstacles
   // E1M8 stadium
   bandierina: { r: 0, h: 1.8, color: '#1e5bd8' },
   tabellone: { r: 1, h: 6, color: '#14161d' },

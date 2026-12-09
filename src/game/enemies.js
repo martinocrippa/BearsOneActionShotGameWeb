@@ -2,7 +2,8 @@
 // They are never knocked out for real: at zero "energy" they get the comic effect of the last weapon.
 // Everything specific (fan of shots, bursts, charging, flying, diving, two attacks) comes from data/enemies.js.
 import { ENEMIES, EFFECTS } from '../../data/enemies.js';
-import { lineOfSight, slide, floorUnder, cellAtWorld } from '../core/physics.js';
+import { lineOfSight, slide, floorUnder, ceilingOver, cellAtWorld } from '../core/physics.js';
+import { drawnExtent, restSpot } from '../core/rest.js';
 import { Billboard } from './world.js';
 import { svgTexture, frameKey, hasAsset } from '../art/registry.js';
 import { enemySprite, wordSprite, overlaySprite } from '../art/sprites.js';
@@ -88,7 +89,6 @@ export class Enemy {
     this.outPose = pose;
     this.outFrames = pose === 'defeat' ? 3 : pose === fx.pose ? fx.frames || 1 : 1;
     this.anim = 0;
-    if (this.fly && !fx.float) this.falling = true; // knocked-out birds drop to the ground
     if (effect === 'stordito' && dir) this.push = { x: dir.x * 5, z: dir.z * 5, t: 0.35 };
     this.game.onKnockOut(this);
     this.game.sound(fx.sound === 'knock' ? this.def.sounds.knock : fx.sound, this);
@@ -258,22 +258,52 @@ export class Enemy {
     } else this.y = this.floor;
   }
 
+  // How far the knocked-out drawing and its overlay reach (metres: half-width, height), once both pictures are
+  // measured and on screen; null until then.
+  outExtent() {
+    if (!this.outSeen) return null;
+    const size = this.def.scale || SPRITE_SIZE;
+    let half = 0, top = 0;
+    for (const tex of [this.sprite.material.map, this.overlay?.material.map]) {
+      if (!tex) continue;
+      const bb = tex.userData.bbox, s = tex.userData.size;
+      if (!bb || !s) return null;
+      const e = drawnExtent(bb, s.w, size, FOOT);
+      half = Math.max(half, e.half); top = Math.max(top, e.top);
+    }
+    return half ? { half, top } : null;
+  }
+
   updateOut(dt) {
     const g = this.game;
     const fx = EFFECTS[this.effect];
-    if (this.push && this.push.t > 0) {
+    const pushed = this.push && this.push.t > 0;
+    if (pushed) {
       this.push.t -= dt;
       const r = slide(g.level, this, this.push.x * dt, this.push.z * dt, g.obstacles);
       this.x = r.x; this.z = r.z;
     }
-    if (this.falling) {
-      this.floor = floorUnder(g.level, this.x, this.z, this.r * 0.5);
-      this.y = Math.max(this.floor, this.y - 9 * dt);
-      if (this.y <= this.floor) this.falling = false;
+    // Where it comes to rest: the knocked-out drawing is often much wider than the walking one and turns with the
+    // camera, so it slides to a spot where it clears walls, steps and ceilings (restSpot). Again if a later frame
+    // of the pose turns out wider.
+    const ext = this.outExtent();
+    if (ext && !pushed && !this.gone && ext.half > (this.restHalf || 0) + 0.02) {
+      this.restHalf = ext.half;
+      this.rest = restSpot(g.level, this.x, this.z, { half: ext.half, top: ext.top, r: this.r, feet: this.floor, obstacles: g.obstacles });
     }
-    // angel: rises to the sky, fading away
+    if (this.rest && !pushed) {
+      const dx = this.rest.x - this.x, dz = this.rest.z - this.z, d = Math.hypot(dx, dz), step = 3 * dt;
+      if (d <= step) { this.x = this.rest.x; this.z = this.rest.z; } else { this.x += dx / d * step; this.z += dz / d * step; }
+    }
+    // on the floor under it wherever it ends up (pushed down or up a step, off a ledge, on a lift);
+    // knocked-out flyers drop to the ground
+    this.floor = floorUnder(g.level, this.x, this.z, this.r * 0.5);
+    if (!fx?.float) this.y = this.y > this.floor ? Math.max(this.floor, this.y - 9 * dt) : this.floor;
+    // angel: rises to the sky, fading away (under a roof, only up to the ceiling)
     if (fx?.float) {
-      this.y += 1.6 * dt;
+      const top = ext?.top ?? (this.def.scale || SPRITE_SIZE) * (1 - FOOT);
+      const cap = Math.max(this.floor, ceilingOver(g.level, this.x, this.z, this.r) - top);
+      if (this.y < cap) this.y = Math.min(cap, this.y + 1.6 * dt);
       const a = Math.max(0, 1 - this.anim / 3);
       this.sprite.material.opacity = a * 0.6; this.sprite.material.alphaTest = 0.05;
       if (this.overlay) { this.overlay.material.opacity = a; this.overlay.material.alphaTest = 0.05; }
@@ -292,7 +322,7 @@ export class Enemy {
     if (!this.out) return;
     this.updateOut(dt);
     if (this.anim < 3.5) return;
-    this.state = 'idle'; this.hp = Math.min(this.def.hp, 30); this.effect = null; this.gone = false; this.falling = false;
+    this.state = 'idle'; this.hp = Math.min(this.def.hp, 30); this.effect = null; this.gone = false; this.outSeen = false; this.rest = null; this.restHalf = 0;
     this.y = this.floor + (this.fly || 0);
     this.sprite.mesh.visible = true; this.sprite.material.opacity = 1; this.sprite.material.alphaTest = 0.35;
     this.overlay?.remove(); this.overlay = null;
@@ -309,6 +339,7 @@ export class Enemy {
     let frame = 1, state = 'idle', effect = null;
     if (this.out) {
       effect = this.outPose;
+      this.outSeen = true; // from now on the billboard shows the knocked-out picture (outExtent)
       state = 'idle';
       const n = this.outFrames;
       frame = effect === 'defeat' ? Math.min(3, 1 + Math.floor(this.anim * 1.5)) : (Math.floor(this.anim * 6) % n) + 1;

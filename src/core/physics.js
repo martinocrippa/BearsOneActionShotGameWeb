@@ -4,6 +4,7 @@ import { CELL, WALL_HEIGHT } from './level.js';
 
 export const STEP_HEIGHT = 0.65; // steps and stand rows are walked up (as in DOOM); anything higher needs a jump
 export const GRAVITY = 22;
+export const JUMP_SPEED = 7.4; // times √(the bear's jump): about 1.25 m up (1.7 m for the jumpiest bear)
 export const BODY_HEIGHT = 1.4; // a ceiling lower than feet + this stops you
 export const HEAD_ROOM = 1.9; // over a car roof: the tallest bear's eyes + a margin, or it cannot stand there
 

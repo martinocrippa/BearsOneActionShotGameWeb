@@ -183,7 +183,11 @@ export class SweetShot {
     if (this.aim.x > this.camX + this.viewW - margin) this.camX = this.aim.x - this.viewW + margin;
     this.camX = Math.max(0, Math.min(WORLD_W - this.viewW, this.camX));
     this.reload -= dt; this.kick = Math.max(0, this.kick - dt * 5);
-    if (inp.firing) this.fire();
+    // one shot per press (held, the trigger used to repeat and the sweets ran out in seconds); a press during the
+    // reload waits for it
+    if (inp.firing && !this.trigger) this.wantFire = true;
+    this.trigger = inp.firing;
+    if (this.wantFire && this.reload <= 0) { this.wantFire = false; this.fire(); }
     // keep 2-4 birds in the air
     this.spawnT -= dt;
     const flying = this.birds.filter(b => b.state !== 'hit').length;
@@ -326,7 +330,7 @@ export class SweetShot {
       ctx.fillStyle = sel ? '#ffd400' : 'rgba(244,236,216,.85)'; ctx.strokeStyle = '#111'; ctx.lineWidth = 5;
       ctx.fillRect(x, y, 180 * u, 96 * u); ctx.strokeRect(x, y, 180 * u, 96 * u);
       drawSweet(ctx, k, x + 40 * u, y + 46 * u, 22 * u, 1);
-      text(String(this.ammo[k]), x + 80 * u, y + 62 * u, 46 * u, this.ammo[k] ? '#fff' : '#9aa0a6');
+      text(Number.isFinite(this.ammo[k]) ? String(this.ammo[k]) : '∞', x + 80 * u, y + 62 * u, 46 * u, this.ammo[k] ? '#fff' : '#9aa0a6');
       text(`${i + 1}`, x + 160 * u, y + 30 * u, 26 * u, '#111');
     });
     text(SWEET_AMMO[this.current].name, 30 * u, h - 140 * u, 34 * u, '#fff');

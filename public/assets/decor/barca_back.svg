@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Barca di legno col motore fuoribordo vista da dietro">
+<g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M248 300 L264 300 L266 470 L246 470 Z" fill="#2A2A30" stroke-width="4"/>
+  <path d="M96 352 L416 352 C410 420 372 478 256 486 C140 478 102 420 96 352 Z" fill="#8B5A36" stroke-width="6"/>
+  <path d="M108 384 C150 392 362 392 404 384 M120 416 C160 424 352 424 392 416 M144 446 C180 452 332 452 368 446" fill="none" stroke-width="3"/>
+  <path d="M104 398 C150 408 362 408 408 398" fill="none" stroke="#E3262B" stroke-width="7"/>
+  <path d="M88 344 L424 344 L416 362 L96 362 Z" fill="#C8A06A" stroke-width="5"/>
+  <path d="M330 470 l8.4 -14 M342 470 l8.4 -14 M354 470 l8.4 -14 M366 470 l8.4 -14 M378 470 l8.4 -14 M390 470 l8.4 -14" fill="none" stroke-width="2"/>
+  <path d="M200 318 C200 280 312 280 312 318 L304 364 L208 364 Z" fill="#FF7A12" stroke-width="6"/>
+  <path d="M220 300 C226 290 250 286 262 288" fill="none" stroke="#FFF" stroke-width="5"/>
+  <path d="M212 340 H300" fill="none" stroke-width="3"/>
+  <rect x="238" y="364" width="36" height="20" rx="4" fill="#9C968A" stroke-width="4"/>
+  <path d="M244 384 L268 384 L264 468 L248 468 Z" fill="#2A2A30" stroke-width="4"/>
+  <path d="M232 470 C232 462 280 462 280 470 C280 478 232 478 232 470 Z" fill="#9C968A" stroke-width="4"/>
+  <path d="M206 480 C220 456 240 470 256 458 C272 470 292 456 306 480 C290 490 222 490 206 480 Z" fill="#F4F7FB" stroke-width="4"/>
+  <circle cx="120" cy="352" r="9" fill="#E3262B" stroke-width="4"/><circle cx="392" cy="352" r="9" fill="#E3262B" stroke-width="4"/>
+  <path d="M40 492 C140 484 372 496 472 488" fill="none" stroke-width="3"/><path d="M70 502 q14 -8 28 0 M410 500 q14 -8 28 0 M230 504 q14 -8 28 0" fill="none" stroke="#4F8FB8" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Ciuccio che colpisce, con la Z del sonno">
+<g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M128 60 V82 M70 82 L86 98 M186 82 L170 98 M60 140 H82 M196 140 H174" fill="none" stroke-width="6"/>
+  <g transform="translate(128 150) rotate(0) scale(0.7)">
+    <path d="M-8 30 C-12 54 -6 70 0 70 C6 70 12 54 8 30 Z" fill="#FFD98A" stroke-width="5"/>
+    <path d="M-3 40 C-4 52 -2 60 0 62" fill="none" stroke="#FFF3D0" stroke-width="4"/>
+    <path d="M-52 4 C-60 -18 -30 -26 0 -14 C30 -26 60 -18 52 4 C46 26 24 32 0 26 C-24 32 -46 26 -52 4 Z" fill="#FF8FC8" stroke-width="6"/>
+    <circle cx="-30" cy="2" r="6" fill="#111" stroke="none"/><circle cx="30" cy="2" r="6" fill="#111" stroke="none"/>
+    <path d="M-40 -10 C-30 -16 -18 -14 -10 -10" fill="none" stroke="#FFF" stroke-width="4"/>
+    <circle cx="0" cy="2" r="11" fill="#FFD400" stroke-width="5"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke-width="16"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke="#28C2B4" stroke-width="8"/>
+  </g>
+  <g transform="translate(186 60) rotate(10) scale(0.7)"><path d="M-20 -22 L20 -22 L20 -12 L-6 14 L20 14 L20 24 L-22 24 L-22 14 L4 -12 L-20 -12 Z" fill="#FFF" stroke-width="7.142857142857143"/></g></g>
+</svg>

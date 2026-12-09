@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sparaciucci per terra con un ciuccio">
+<g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
+
+  <ellipse cx="128" cy="236" rx="96" ry="10" fill="#6B7A4A" opacity=".5" stroke="none"/>
+  <path d="M46 196 L182 150 L198 196 L64 230 Z" fill="#28C2B4" stroke-width="5"/>
+  <path d="M96 180 L132 168 L144 210 L108 220 Z" fill="#FF8FC8" stroke-width="4"/>
+  <path d="M62 180 C54 152 70 128 92 130 C114 132 122 152 112 172 Z" fill="#D8F2F6" stroke-width="4"/>
+  <g transform="translate(88 156) rotate(20) scale(0.24)">
+    <path d="M-8 30 C-12 54 -6 70 0 70 C6 70 12 54 8 30 Z" fill="#FFD98A" stroke-width="10"/>
+    <path d="M-3 40 C-4 52 -2 60 0 62" fill="none" stroke="#FFF3D0" stroke-width="8"/>
+    <path d="M-52 4 C-60 -18 -30 -26 0 -14 C30 -26 60 -18 52 4 C46 26 24 32 0 26 C-24 32 -46 26 -52 4 Z" fill="#FF8FC8" stroke-width="12"/>
+    <circle cx="-30" cy="2" r="6" fill="#111" stroke="none"/><circle cx="30" cy="2" r="6" fill="#111" stroke="none"/>
+    <path d="M-40 -10 C-30 -16 -18 -14 -10 -10" fill="none" stroke="#FFF" stroke-width="8"/>
+    <circle cx="0" cy="2" r="11" fill="#FFD400" stroke-width="10"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke-width="32"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke="#28C2B4" stroke-width="16"/>
+  </g>
+  <path d="M176 140 C170 120 196 108 210 122 C226 112 246 128 236 146 C246 166 226 184 210 176 C196 190 172 178 178 160 Z" fill="#FF8FC8" stroke-width="5"/>
+  <ellipse cx="208" cy="150" rx="15" ry="18" fill="#FFD400" stroke-width="4"/><ellipse cx="208" cy="150" rx="8" ry="11" fill="#111" stroke="none"/>
+  <g transform="translate(40 214) rotate(-60) scale(0.28)">
+    <path d="M-8 30 C-12 54 -6 70 0 70 C6 70 12 54 8 30 Z" fill="#FFD98A" stroke-width="10"/>
+    <path d="M-3 40 C-4 52 -2 60 0 62" fill="none" stroke="#FFF3D0" stroke-width="8"/>
+    <path d="M-52 4 C-60 -18 -30 -26 0 -14 C30 -26 60 -18 52 4 C46 26 24 32 0 26 C-24 32 -46 26 -52 4 Z" fill="#FFD400" stroke-width="12"/>
+    <circle cx="-30" cy="2" r="6" fill="#111" stroke="none"/><circle cx="30" cy="2" r="6" fill="#111" stroke="none"/>
+    <path d="M-40 -10 C-30 -16 -18 -14 -10 -10" fill="none" stroke="#FFF" stroke-width="8"/>
+    <circle cx="0" cy="2" r="11" fill="#FFD400" stroke-width="10"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke-width="32"/>
+    <path d="M0 -8 C-30 -40 -14 -70 0 -70 C14 -70 30 -40 0 -8" fill="none" stroke="#E3262B" stroke-width="16"/>
+  </g>
+  <path d="M150 64 l9 -14 l9 14 l-9 14 Z M214 92 l7 -11 l7 11 l-7 11 Z" fill="#FFF6B0" stroke-width="3"/></g>
+</svg>

@@ -18,7 +18,7 @@ import { preloadCover } from './ui/flyer.js';
 import { SweetShot } from './bonus/sweetshot.js';
 import { BONUS_LEVELS } from '../data/bonus.js';
 import { TractorRace } from './race/race.js';
-import { RACE } from '../data/race.js';
+import { raceOf } from '../data/race.js';
 import { unlockAudio, startMusic, stopMusic, toggleMusic, suspendAudio } from './audio.js';
 import { showNotice, reportError } from './ui/notice.js';
 
@@ -76,7 +76,7 @@ const input = createInput();
 
 let game = null;
 let bonus = null; // SWEET SHOT, when it is running
-let race = null;  // the TRACTOR RACE, when it is running (over the paused level)
+let race = null;  // a RACE (tractors, boats), when it is running (over the paused level)
 const BONUS_KEY = 'orsi:v1:bonus';
 const bonusUnlocked = () => { try { return localStorage.getItem(BONUS_KEY) === '1'; } catch { return false; } };
 const unlockBonus = () => { try { localStorage.setItem(BONUS_KEY, '1'); } catch { /* private window */ } };
@@ -185,7 +185,7 @@ async function startLevel(levelIndex, bearId, mode, difficulty, save) {
         if (v === 'again') startLevel(levelIndex, bearId, mode, difficulty, again); else quitToMenu();
       },
       onUnlockBonus: unlockBonus,
-      onTractor: tractorRace,
+      onRace: startRace,
       // IDCLEV: jump to another level with what the bear has now
       onWarp: n => {
         if (!LEVELS[n]) { game.paused = false; hud.message(`There is no level ${n + 1} (yet).`); return; }
@@ -204,7 +204,7 @@ async function startLevel(levelIndex, bearId, mode, difficulty, save) {
   begin();
   // Hints as short in-game messages instead of text on the menus.
   hud.message(levelDef.intro);
-  if (!training) setTimeout(() => game && hud.message(mode === 'coop' ? 'SCHIVA: chi guida usa ← →' : 'SCHIVA: A e D'), 2500);
+  if (!training) setTimeout(() => game && hud.message(mode === 'coop' ? 'SCHIVA: chi guida usa SHIFT + ← →' : 'SCHIVA: A e D'), 2500);
 }
 
 // ---------- SWEET SHOT (the bonus) ----------
@@ -247,41 +247,42 @@ async function startBonus(levelIndex, bearId, mode) {
   bonus.start();
 }
 
-// ---------- TRACTOR RACE (the tractors' easter egg) ----------
-// Standing on a tractor's roof asks for a race; the level waits, paused, and gets the prize at the end.
-const HOWTO_RACE = {
-  solo: 'SPAZIO: accelera · ↓: frena · ← →: sterza. Due giri attorno al campo: occhio alle balle di fieno! Chi arriva primo vince la VANGA D\'ORO (tasto 0).',
-  coop: 'Un trattore a testa! CHI GUIDA (sopra): ALT GR accelera, ← → sterza, ↓ frena · CHI SPARA (sotto): SPAZIO accelera, A e D sterzano. Chi vince prende la VANGA D\'ORO!',
-};
-async function tractorRace() {
-  if (!game || race) return;
+// ---------- the RACES (easter eggs: the tractors' in E1M2, the boats' in E1M7; data/race.js) ----------
+// Standing on a tractor's roof (in a boat) asks for its race; the level waits, paused, and gets the prize at the end.
+// The how-to card: the controls here, the rules and the prize from the race's definition.
+const howtoRace = (def, mode) => mode === 'coop'
+  ? `${def.howto.each} CHI GUIDA (sopra): ALT GR accelera, ← → sterza, ↓ frena · CHI SPARA (sotto): SPAZIO accelera, A e D sterzano. Chi vince prende ${def.howto.prize}!`
+  : `SPAZIO: accelera · ↓: frena · ← →: sterza. ${def.howto.rules} Chi arriva primo vince ${def.howto.prize} (tasto 0).`;
+async function startRace(id = 'tractors') {
+  const def = raceOf(id);
+  if (!game || race || !def) return;
   const g = game;
   g.paused = true;
   setPlaying(false);
-  if (await screens.raceAsk() !== 'go') { begin(); return; }
+  if (await screens.raceAsk(def) !== 'go') { begin(); return; }
   for (;;) {
-    const result = await runRace(g);
+    const result = await runRace(g, def);
     if (!result) return; // gone back to the menu meanwhile
     stopMusic(); startMusic('intermission');
     const v = await screens.raceResult(result);
     if (v === 'again') continue;
     begin();
-    hud.message(`TRACTOR RACE: ${result.place === 1 ? 'YOU WON!' : `you came ${['', '1st', '2nd', '3rd', '4th'][result.place]}.`}`);
-    g.racePrize(result.place);
+    hud.message(`${def.title}: ${result.place === 1 ? 'YOU WON!' : `you came ${['', '1st', '2nd', '3rd', '4th'][result.place]}.`}`);
+    g.racePrize(result.place, def.id);
     return;
   }
 }
-function runRace(g) {
+function runRace(g, def) {
   return new Promise(resolve => {
     race = new TractorRace({
-      renderer, root: app, input, mode: session.mode, bear: g.bear, difficulty: session.difficulty,
+      renderer, root: app, input, mode: session.mode, bear: g.bear, difficulty: session.difficulty, def,
       callbacks: {
         onToggleMusic: () => toggleMusic(),
         onPause: async () => {
           stopMusic();
           let v;
           while ((v = await screens.pause(null)) === 'controls') await screens.controls();
-          if (v === 'resume') { screens.hide(); input.reset(); race.paused = false; startMusic(RACE.music); return; }
+          if (v === 'resume') { screens.hide(); input.reset(); race.paused = false; startMusic(def.music); return; }
           endRace(); resolve(null); quitToMenu();
         },
         onEnd: r => { endRace(); resolve(r); },
@@ -290,9 +291,9 @@ function runRace(g) {
     app.insertBefore(race.canvas, ui);
     resize();
     race.render();
-    screens.intro({ id: 'TRACTOR RACE', name: RACE.name, howto: HOWTO_RACE[session.mode] }).then(() => {
+    screens.intro({ id: def.title, name: def.name, howto: howtoRace(def, session.mode) }).then(() => {
       if (!race) return;
-      screens.hide(); input.reset(); startMusic(RACE.music); race.start();
+      screens.hide(); input.reset(); startMusic(def.music); race.start();
     });
   });
 }
@@ -413,4 +414,4 @@ requestAnimationFrame(frame);
 menu();
 
 // Handy for testing from the browser console.
-window.__orsi = { get game() { return game; }, get bonus() { return bonus; }, get race() { return race; }, tractorRace, session: () => session, levels: LEVELS, startLevel, startBonus, unlockBonus };
+window.__orsi = { get game() { return game; }, get bonus() { return bonus; }, get race() { return race; }, startRace, tractorRace: () => startRace('tractors'), session: () => session, levels: LEVELS, startLevel, startBonus, unlockBonus };

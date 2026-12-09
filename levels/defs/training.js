@@ -18,10 +18,10 @@ export default {
     floors: {
       a: room('terra', say(
         'BENVENUTO ALL\'ALLENAMENTO! Cammina con ↑ ↓ e girati con ← →. A e D ti spostano di lato. Esci dal passaggio!',
-        'BENVENUTI! CHI GUIDA: ↑ ↓ per camminare, ← → per spostarsi di lato. CHI SPARA: A e D per girarsi e mirare.')),
+        'BENVENUTI! CHI GUIDA: ↑ ↓ per camminare, ← → per girarsi. CHI SPARA: SPAZIO per sparare, Q ed E per cambiare arma.')),
       b: room('erba', say(
         'Sagome di CARTONE! Girati verso una: il mirino diventa ROSSO. Poi SPARA con SPAZIO!',
-        'Sagome di CARTONE! CHI SPARA: gira con A e D finché il mirino è ROSSO, poi SPAZIO!')),
+        'Sagome di CARTONE! CHI GUIDA: girati verso una finché il mirino è ROSSO. CHI SPARA: SPAZIO!')),
       e: room('erba', 'Cambia arma con Q ed E (o con i numeri). Prova lo SPARACONFETTI (3) sulle Puzzole: ogni arma fa uno scherzo diverso!'),
       f: room('terra', 'Un\'arma nuova! Passaci sopra per prenderla: è lo SPARA-GELATINA (5). Le sagome si rialzano: provale tutte!'),
       i: room('erba', say(

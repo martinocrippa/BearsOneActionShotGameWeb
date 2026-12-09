@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseLevel, validateLevel, progression } from '../src/core/level.js';
+import { findTraps } from '../src/core/reach.js';
+import { BEARS } from '../data/bears.js';
 import { ITEMS, DECOR, KEYS } from '../data/items.js';
 import { ENEMIES } from '../data/enemies.js';
 import { SONGS } from '../src/music.js';
@@ -26,6 +28,11 @@ for (const file of process.argv.slice(2)) {
   if (!run.exit) problems.push('L\'uscita E non si raggiunge seguendo chiavi, porte e leve.');
   if (def.secretNext !== undefined && def.secretNext !== null && !run.secretExit) problems.push('L\'uscita segreta Q non si raggiunge.');
   for (const e of run.unreached) problems.push(`Non raggiungibile: ${e.type} ${e.id || ''} in ${e.cx},${e.cz}.`);
+  // places where a bear gets stuck (no way back, no way on), for every bear
+  for (const bear of BEARS) {
+    const stuck = findTraps(level, bear, { bossOpens: def.bossOpens || '' }).traps;
+    if (stuck.length) problems.push(`${bear.name} resta incastrato in ${stuck.length} posti, per esempio ${stuck.slice(0, 3).join('; ')}.`);
+  }
 
   const count = type => level.entities.filter(e => e.type === type);
   const byId = list => Object.entries(list.reduce((m, e) => ({ ...m, [e.id]: (m[e.id] || 0) + 1 }), {})).map(([k, n]) => `${k}×${n}`).join(' ');

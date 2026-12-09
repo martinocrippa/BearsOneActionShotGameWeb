@@ -3,6 +3,7 @@
 import { CELL, cellCenter } from '../core/level.js';
 import { pathField, nextStep, stepsAt } from '../core/paths.js';
 import { cellAtWorld, isSolid, blocksSight, lineOfSight, GRAVITY } from '../core/physics.js';
+import { triggerStep } from '../core/trigger.js';
 import { WEAPONS } from '../../data/weapons.js';
 import { Billboard } from './world.js';
 import { svgTexture, hasAsset } from '../art/registry.js';
@@ -125,18 +126,19 @@ export const combatMethods = {
     return best;
   },
 
-  tryFire(dt) {
+  // Every game step: `firing` = the trigger is held. A charge already started goes on without it (src/core/trigger.js).
+  tryFire(dt, firing = true) {
     const p = this.player, w = WEAPONS[p.weapon];
+    if (!firing && !p.charge) return;
     if (p.cooldown > 0 || this.trick?.blocksFire) return;
     const free = p.infinite || this.trick?.freeShots; // the joust's slingshot shots cost no candy
     if (w.ammo && !free && p.ammo[w.ammo] < w.cost) { this.autoSwitch(); return; }
-    // the B.F.G. charges for a moment before firing (as in DOOM)
-    if (w.charge) {
-      if (p.charge === 0) { this.weaponView.fire(); play('charge'); }
-      p.charge += dt;
-      if (p.charge < w.charge) return;
-      p.charge = 0;
-    } else this.weaponView.fire();
+    // the B.F.G. charges for a moment before firing (as in DOOM), even if the trigger was only tapped
+    const t = triggerStep(p.charge, firing, dt, w.charge);
+    p.charge = t.charge;
+    if (t.start) { this.weaponView.fire(); play('charge'); }
+    if (!t.fire) return;
+    if (!w.charge) this.weaponView.fire();
     p.cooldown = w.cooldown;
     if (w.face) p.fireFaceT = 0.3;
     if (w.ammo && !free) p.ammo[w.ammo] -= w.cost;
@@ -223,7 +225,8 @@ export const combatMethods = {
   explode(pr, x, y, z) {
     const sp = pr.splash;
     this.splat(x, y, z, pr.kind, sp.radius > 2);
-    play(pr.kind === 'gumball' ? 'bfg' : 'whump');
+    // (`sound: null` in the splash: silent, like the pacifier blaster's three little splashes a shot)
+    if (sp.sound !== null) play(sp.sound ?? (pr.kind === 'gumball' ? 'bfg' : 'whump'));
     if (pr.owner === 'player') {
       for (const e of this.enemies) {
         if (e.out) continue;

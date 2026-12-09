@@ -869,6 +869,39 @@
   "source": "zip"
  },
  {
+  "key": "decor/barca_back",
+  "path": "decor/barca_back.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
+ },
+ {
+  "key": "decor/barca_front",
+  "path": "decor/barca_front.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
+ },
+ {
+  "key": "decor/boa",
+  "path": "decor/boa.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
+ },
+ {
   "key": "decor/betulla",
   "path": "decor/betulla.svg",
   "w": 512,
@@ -4994,6 +5027,28 @@
   "source": "zip"
  },
  {
+  "key": "fx/ciuccio/overlay_f_1",
+  "path": "fx/ciuccio/overlay_f_1.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
+ },
+ {
+  "key": "fx/ciuccio/overlay_f_2",
+  "path": "fx/ciuccio/overlay_f_2.svg",
+  "w": 512,
+  "h": 512,
+  "anchor": [
+   256,
+   488
+  ],
+  "source": "code"
+ },
+ {
   "key": "fx/esplosione/burst_f_1",
   "path": "fx/esplosione/burst_f_1.svg",
   "w": 512,
@@ -6171,6 +6226,17 @@
   "source": "code"
  },
  {
+  "key": "items/spCiucci",
+  "path": "items/spCiucci.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   240
+  ],
+  "source": "code"
+ },
+ {
   "key": "items/spZucchero",
   "path": "items/spZucchero.svg",
   "w": 256,
@@ -6840,6 +6906,39 @@
    128
   ],
   "source": "zip"
+ },
+ {
+  "key": "projectiles/ciuccio/fly_f_1",
+  "path": "projectiles/ciuccio/fly_f_1.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
+ },
+ {
+  "key": "projectiles/ciuccio/fly_f_2",
+  "path": "projectiles/ciuccio/fly_f_2.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
+ },
+ {
+  "key": "projectiles/ciuccio/splat_f_1",
+  "path": "projectiles/ciuccio/splat_f_1.svg",
+  "w": 256,
+  "h": 256,
+  "anchor": [
+   128,
+   128
+  ],
+  "source": "code"
  },
  {
   "key": "projectiles/zuppa/fly_f_1",
@@ -9051,6 +9150,39 @@
  {
   "key": "weapons/vanga/idle_1",
   "path": "weapons/vanga/idle_1.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
+  "key": "weapons/sparaciucci/idle_1",
+  "path": "weapons/sparaciucci/idle_1.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
+  "key": "weapons/sparaciucci/fire_1",
+  "path": "weapons/sparaciucci/fire_1.svg",
+  "w": 1024,
+  "h": 512,
+  "anchor": [
+   512,
+   512
+  ],
+  "source": "code"
+ },
+ {
+  "key": "weapons/sparaciucci/fire_2",
+  "path": "weapons/sparaciucci/fire_2.svg",
   "w": 1024,
   "h": 512,
   "anchor": [

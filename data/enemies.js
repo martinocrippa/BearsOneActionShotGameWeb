@@ -87,4 +87,6 @@ export const EFFECTS = {
   fradicio: { label: 'fradicio', pose: 'stordito', frames: 2, overlay: 'acqua', overlayFrames: 2, word: 'ACHOO!', sound: 'splash' },
   inRete: { label: 'impigliato nella rete', pose: 'stordito', frames: 2, overlay: 'rete', word: 'GOAL!', sound: 'cheer' },
   torta: { label: 'torta in faccia', pose: 'pain', overlay: 'panna', overlayFrames: 2, word: 'SPLAT!', sound: 'pie' },
+  // the BOAT RACE's pacifier blaster: fast asleep, sucking a pacifier, a bubble of Zzz going up and down
+  nanna: { label: 'a nanna col ciuccio', pose: 'stordito', overlay: 'ciuccio', overlayFrames: 2, word: 'ZZZ...', sound: 'yawn' },
 };

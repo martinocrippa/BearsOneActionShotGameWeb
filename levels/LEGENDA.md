@@ -57,7 +57,7 @@ Per controllare un livello: `node scripts/check-level.mjs levels/defs/e1m2.js`. 
 | `F` | 8 Estintore FIZZ |
 | `W` | 9 B.F.G. (Big Fat Gumball) |
 
-Le armi bonus (tasto 0: Sputa-carpa, Sparapalloni, Lancia-torte) non stanno per terra: si vincono nelle stanze bonus.
+Le armi bonus (tasto 0: Sputa-carpa, Sparapalloni, Lancia-torte; la Vanga d'oro e lo Sparaciucci) non stanno per terra: si vincono nelle stanze bonus (e nelle gare dei trattori e delle barche).
 
 Tutti gli altri caratteri li sceglie ogni livello nella sua legenda: le lettere libere `a b e f i j n p s t v w x y z C I N O R T` e i simboli come `# . , ~ = ^ % _ - + * & @ ! ? ; < > / [ ] { } ( ) ' " | 0` e il backtick. Se una legenda usa un carattere della tabella sopra, vale la legenda.
 
@@ -83,6 +83,7 @@ legend: {
     ',': { style: 'linoleum', ceil: 3.5, ceilStyle: 'lampade', light: 0.8 }, // AL CHIUSO: soffitto a 3,5 m, luce 80%
     'v': { style: 'cemento', ceil: 3, light: 0.4 },                     // zona buia (luce 40%)
     '&': { style: 'assi', h: 2, lift: 0 },                              // ASCENSORE: sta a 2 m, scende a 0 quando arrivi
+                                                                        // da sotto; se ci sali da sopra ti porta giù
     '_': { style: 'pietra', h: -2, to: 0 },                             // pavimento che SALE a 0 quando scatta la leva con '_' (ponte)
     '*': { style: 'erba', trigger: 'N' },                               // camminandoci sopra scatta tutto ciò che ha il carattere N
     'a': { style: 'erba', say: 'Premi SPAZIO per sparare!' },           // ISTRUZIONE: la prima volta che ci passi mostra
@@ -92,7 +93,9 @@ legend: {
   decor: { a: 'albero_autunno', x: 'canne', p: { id: 'panchina' } },  // decorazioni (vedi data/items.js DECOR;
                                                // quelle con `pop`, come il cestino, scoppiano in coriandoli se colpite;
                                                // quelle con `top`, come auto e trattori, si possono salire saltando,
-                                               // se il soffitto lascia 1,9 m sopra il tetto)
+                                               // se il soffitto lascia 1,9 m sopra il tetto; quelle con
+                                               // `race`, il trattore e la barca, chiedono la loro gara:
+                                               // race: 'tractors' o 'boats', vedi data/race.js RACES)
   keys: ['piuma_blu', 'piuma_rossa'],          // K e k (vedi data/items.js KEYS)
   secret: 'cava',                              // che aspetto ha il muro segreto S
   side: 'cava',                                // muro da mostrare sui fianchi dei pavimenti rialzati (di base: il primo muro)
@@ -103,6 +106,7 @@ legend: {
 - Il primo pavimento della legenda è quello di base: oggetti, avversari e decorazioni stanno sopra al pavimento che hanno intorno.
 - Si sale **camminando** fino a 0,65 m di dislivello (gradini e file delle tribune) e **saltando** fino a circa 1,5 m. Il gioco suggerisce di saltare quando l'orso sbatte contro un gradino che si può saltare.
 - Un soffitto deve stare almeno 2,2 m sopra il pavimento.
+- **Niente trappole**: da ogni posto dove l'orso arriva (camminando, saltando, scendendo, in ascensore, sul tetto di un'auto) deve poter ripartire verso l'uscita. Attenzione a buche più profonde di un salto, a cose e segreti chiusi tra muri (prendono il pavimento dei vicini: senza pavimenti vicini stanno a terra) e a stanze col soffitto basso sotto un posto alto (dall'alto non ci si scende). `npm test` (`tests/reach.test.js`) e `check-level.mjs` le trovano per ogni orso.
 
 ## Le altre impostazioni del livello
 ```js

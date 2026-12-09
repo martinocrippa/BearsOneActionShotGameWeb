@@ -26,13 +26,15 @@ Solo tastiera, come nel DOOM originale: la mira in alto e in basso è automatica
 | | Da soli | In due |
 | --- | --- | --- |
 | Avanti / indietro | `↑` `↓` | **chi guida**: `↑` `↓` |
-| Girarsi (= mirare) | `←` `→` | **chi spara**: `A` `D` |
-| Schivare (di lato) | `A` `D`, oppure `SHIFT` + `←` `→` | **chi guida**: `←` `→` |
+| Girarsi (= mirare) | `←` `→` | **chi guida**: `←` `→` |
+| Schivare (di lato) | `A` `D`, oppure `SHIFT` + `←` `→` | **chi guida**: `SHIFT` + `←` `→` |
 | Sparare | `SPAZIO` | **chi spara**: `SPAZIO` |
 | Saltare | `ALT GR` (o `INVIO`) | **chi guida**: `ALT GR` |
-| Armi | `Q` `E` o `1`–`9`; `0` le armi bonus | **chi spara**: `Q` `E` |
+| Armi | `Q` `E` o `1`–`9`; `0` le armi bonus | **chi spara**: `Q` `E`, `0` le armi bonus |
 | Mappa (finché è premuto) | `TAB` | |
 | Pausa / musica | `ESC` / `M` | |
+
+In due chi spara non gira più l'orso: spara e cambia arma, mentre chi guida si muove, gira e schiva.
 
 Nei menu bastano frecce, `INVIO` e `ESC`.
 
@@ -40,14 +42,15 @@ Nei menu bastano frecce, `INVIO` e `ESC`.
 
 ![La neve](docs/neve.png)
 
-- **Episodio 1 completo**, ricalcato sul primo episodio di DOOM: nove livelli, dalla radura del bosco allo stadio con il boss, più il livello segreto sulla neve. *The Clearing*, *Increa Park*, *The Pitch in the Rain*, *School at Dawn*, *Break Time* (l'aula gigante), *The Castle*, *The River*, *The Stadium* e *Snowy Peaks*. Chiavi, porte, leve, ascensori, passaggi segreti e una pagella alla fine di ogni livello.
+- **Episodio 1 completo**, ricalcato sul primo episodio di DOOM: nove livelli, dalla radura del bosco allo stadio con il boss, più il livello segreto sulla neve. *The Clearing*, *Increa Park*, *The Pitch in the Rain*, *School at Dawn*, *Break Time* (l'aula gigante), *The Castle*, *The River*, *The Stadium* e *Snowy Peaks*. Chiavi, porte, leve, ascensori (chi resta in alto ci sale sopra, aspetta un attimo e torna giù), passaggi segreti e una pagella alla fine di ogni livello.
 - **Tre orsi** con un loro talento (più veloce, salta più in alto, resiste di più al sonno), **nove avversari** e **nove armi**: zampata, fionda di caramelle, sparaconfetti, liquirizie, gelatina, zucchero filato, balestra, estintore FIZZ e la B.F.G. (Big Fat Gumball). Ogni arma ha il suo effetto comico.
 - **La barra del Sonno** al posto della salute: il miele sveglia, la cioccolata calda fa da armatura, tre addormentate e compare YOU LOSE.
 - **Cartelli** che dicono cosa cercare, con una freccia che indica la strada giusta da dove li guardi (e se prima serve un'altra chiave, chiedono quella). Sulla mappa (`TAB`) le chiavi ancora da prendere hanno il colore della loro porta. I **cestini** colpiti scoppiano in coriandoli, come i barili di DOOM. Si può **salire sulle auto e sui trattori** saltandoci sopra, e nei punti difficili compare un'istruzione in italiano.
 - **Stanze bonus** a Increa, al campo dell'Arca e al castello: dietro una **porta segreta** (sembra un muro: l'indizio è una stella di gesso, e quando passi vicino il Topo chiama *Psst!*) un Topo propone una sfida con 3 tentativi (pesca della carpa d'oro, rigori contro il Topo portiere, giostra con la fionda). Chi vince prende un'**arma assurda** sul tasto `0`: Sputa-carpa, Sparapalloni, Lancia-torte.
 - **LEARN**: un livello di allenamento con le istruzioni e le sagome di cartone.
 - **Gara dei trattori**, un segreto a *Increa Park*: chi sale sul tetto del trattore rosso si sente chiedere *TRACTOR RACE?*. Due giri su una pista di terra attorno a un campo di fieno, dal posto di guida, contro il Cinghialotto, il Gallo e la Volpe; in due lo schermo si divide, un trattore a testa. SPAZIO accelera (sul pad il tasto B), le frecce sterzano e frenano, e si può uscire di strada e tagliare per i campi. Chi vince torna nel livello con la **vanga d'oro** (tasto `0`): una zampata fortissima che stordisce tutti gli avversari davanti.
-- **BONUS: SWEET SHOT**, che si sblocca alla fine dell'episodio: tiro a segno con il fucile a bastoncino di zucchero su anatre, uccellini e gufi, in tre livelli (*Dawn at the Pond*, *Noon in the Woods*, *Night of the Owls*).
+- **Regata sull'Adda**, un segreto a *The River*: vicino al cartello *JUMP IN THE BOAT!* si sale sulla barca e si sente chiedere *BOAT RACE?*. Due giri sul fiume attorno a un'isola di pioppi, tra boe e sassi, contro l'Oca, la Donnola e la Puzzola; fuori dall'acqua profonda la barca rallenta nel fango. Chi vince prende lo **sparaciucci** (tasto `0`): raffiche di ciucci che fanno fare la nanna, senza munizioni.
+- **BONUS: SWEET SHOT**, che si sblocca alla fine dell'episodio: tiro a segno con il fucile a bastoncino di zucchero su anatre, uccellini e gufi, in tre livelli (*Dawn at the Pond*, *Noon in the Woods*, *Night of the Owls*). Un colpo per ogni pressione; le caramelle non finiscono mai.
 - **Quattro difficoltà**, da *Sleepy Cub* a *Ultra-Sugar*: sulle due facili l'orso cammina e gira più piano. Salvataggio automatico ai checkpoint e una password in stile anni '90 per continuare su un altro computer.
 - **Musica punk melodica** scritta come dati (`src/music.js`) e suonata dal vivo da un sintetizzatore: un brano per livello.
 

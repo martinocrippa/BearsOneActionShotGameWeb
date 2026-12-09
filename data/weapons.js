@@ -87,6 +87,16 @@ export const WEAPONS = {
     melee: { range: 3.2, cone: 0.95, damage: [70, 110], push: 11, sweep: true },
     effect: 'stordito', sound: 'whoosh', frames: { idle: 'idle_1', fire: [['attack_1', 110], ['attack_2', 220]] },
   },
+  // The pacifier blaster (SPARACIUCCI), the BOAT RACE's prize for the winner: quick bursts of three pacifiers, each
+  // with a little splash, so a group falls asleep together sucking its pacifier. Endless, like the spade (`race`).
+  // The strongest weapon short of the B.F.G.: ~190 a second on one opponent when every pacifier hits (its own
+  // splash included), so the boss's 2600 still take a fight of a quarter of a minute or more; `pain` low, or the hits would keep an opponent flinching for ever. Splash without its own sound
+  // (`sound: null`): three a shot would drown everything.
+  sparaciucci: {
+    slot: 0, bonus: true, race: true, name: 'Sparaciucci', label: 'PACIFIERS', ammo: null, cooldown: 0.3, pain: 0.3,
+    projectile: { kind: 'ciuccio', speed: 30, damage: [10, 14], spread: 0.05, count: 3, size: 0.8, splash: { radius: 1.6, damage: [6, 10], sound: null } },
+    effect: 'nanna', sound: 'squeak', frames: { idle: 'idle_1', fire: [['fire_1', 60], ['fire_2', 90]] },
+  },
 };
 
 // `max` doubles with the backpack (zainetto).

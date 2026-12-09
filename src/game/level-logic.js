@@ -6,7 +6,7 @@ import { addSleep, addArmor } from '../core/sleep.js';
 import { WEAPONS, AMMO } from '../../data/weapons.js';
 import { pickupTag } from './game-shared.js';
 import { ITEMS, KEYS, DECOR } from '../../data/items.js';
-import { RACE } from '../../data/race.js';
+import { RACE, raceOf } from '../../data/race.js';
 import { svgTexture } from '../art/registry.js';
 import { itemSprite } from '../art/sprites.js';
 import { play } from '../audio.js';
@@ -68,21 +68,21 @@ export const levelMethods = {
   // A bonus room's prize (an item of data/items.js), given straight into the bear's paws.
   grantItem(id) { if (ITEMS[id]) this.grant(ITEMS[id]); },
 
-  // ---------- the TRACTOR RACE (the easter egg, data/race.js) ----------
-  // Standing a moment on the roof of a tractor (`race` in DECOR) asks for a race; once per climb: the bear has to
-  // get down and up again to be asked again.
+  // ---------- the RACES (the easter eggs, data/race.js: tractors, boats) ----------
+  // Standing a moment on a vehicle (`race: '<id>'` in DECOR: a tractor's roof, a boat) asks for its race; once per
+  // climb: the bear has to get down and up again to be asked again.
   checkRace(dt) {
     const p = this.player;
-    const tractor = p.onTop !== null && p.onGround && this.decor.find(d => DECOR[d.id]?.race && Math.hypot(p.x - d.x, p.z - d.z) < d.r + 0.4);
-    if (!tractor) { this.raceT = 0; if (p.onGround) this.raceAsked = false; return; }
-    if (this.raceAsked || !this.callbacks.onTractor || this.trick?.holds) return;
+    const ride = p.onTop !== null && p.onGround && this.decor.find(d => raceOf(DECOR[d.id]?.race) && Math.hypot(p.x - d.x, p.z - d.z) < d.r + 0.4);
+    if (!ride) { this.raceT = 0; if (p.onGround) this.raceAsked = false; return; }
+    if (this.raceAsked || !this.callbacks.onRace || this.trick?.holds) return;
     this.raceT = (this.raceT || 0) + dt;
-    if (this.raceT > 0.7) { this.raceAsked = true; this.callbacks.onTractor(); }
+    if (this.raceT > 0.7) { this.raceAsked = true; this.callbacks.onRace(raceOf(DECOR[ride.id].race).id); }
   },
 
-  // The prizes of the race by the bears' best place (1 = first).
-  racePrize(place) {
-    for (const id of RACE.prizes[place - 1] || []) this.grantItem(id);
+  // The prizes of a race (its id, the tractors' by default) by the bears' best place (1 = first).
+  racePrize(place, id = 'tractors') {
+    for (const item of (raceOf(id) || RACE).prizes[place - 1] || []) this.grantItem(item);
   },
 
   // What an item does for the bear (picked up, or won). false: no use for it now (it stays on the ground).
@@ -217,7 +217,9 @@ export const levelMethods = {
       if (f.target === undefined) continue;
       this.moveFloor(f, f.target, dt * 1.6);
     }
-    // lifts: down when the bear comes near from below, back up after a moment with the bear on it
+    // lifts: down when the bear comes near from below, back up after a moment with the bear on it; stepped on at
+    // the top, down after a moment with the bear, and down there until it steps off (a lift is never one-way:
+    // tests/reach.test.js counts on it)
     const p = this.player;
     for (const f of this.floors) {
       const lift = f.cell.lift;
@@ -227,9 +229,17 @@ export const levelMethods = {
       if (d < CELL * 2.5 && p.y < lift.high - 0.5) this.hint('lift', 'A LIFT! Step on the striped floor and wait: it takes you up.');
       const on = d < CELL * 0.75 && p.y >= f.cell.h - 0.1;
       f.wait = on ? (f.wait || 0) + dt : 0;
+      const aboard = cellAtWorld(this.level, p.x, p.z) === f.cell && Math.abs(p.y - f.cell.h) < 0.15;
+      const up = f.cell.h >= lift.high - 0.01;
+      if (!aboard) f.rode = f.down = false;
+      else if (!up && !f.down) f.rode = true; // carried up: it stays up until the bear steps off and on again
+      if (up && d < CELL * 1.5 && p.y >= lift.high - 0.5 && !f.rode) this.hint('liftDown', 'A LIFT! Stand on it and wait: it takes you down.');
+      f.topT = aboard && up && !f.rode ? (f.topT || 0) + dt : 0;
+      if (f.topT > 0.8) f.down = true;
       let target = lift.high;
       if (d < CELL * 2.2 && p.y < lift.high - 0.5 && !on) target = lift.low;
       if (on && f.cell.h < lift.high - 0.01 && f.wait < 0.7) target = f.cell.h; // hop on, then up
+      if (f.down) target = lift.low; // boarded at the top: down, and it waits there
       if (Math.abs(target - f.cell.h) > 0.001 && !f.moving) play('lift');
       f.moving = Math.abs(target - f.cell.h) > 0.001;
       this.moveFloor(f, target, dt * 2.4);

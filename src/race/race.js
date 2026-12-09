@@ -1,7 +1,11 @@
-// TRACTOR RACE: the tractors' easter egg (data/race.js), played over a paused level and back to it at the end.
-// First person from the driver's seat, like the rest of the game: the bonnet and the steering wheel are drawn by the
-// code on a 2D canvas over the 3D (src/race/cockpit.js), with the place, the lap and a little map of the track. In two, the screen is
-// split: the driver (arrows, ALT GR) on top, the shooter (A/D, SPACE) below, one tractor each.
+// The RACES, easter eggs (data/race.js: the TRACTOR RACE, the BOAT RACE), played over a paused level and back to it
+// at the end. One engine for every race: the definition says the world (sky, ground, track, props), the vehicles,
+// the seat, the sounds. The class keeps the name of the first race, TractorRace: its "tractors" are whatever vehicle
+// the definition drives (boats on the river).
+// First person from the driver's seat, like the rest of the game: the bonnet and the steering wheel (the boat's bow
+// and tiller) are drawn by the code on a 2D canvas over the 3D (src/race/cockpit.js), with the place, the lap and a
+// little map of the track. In two, the screen is split: the driver (arrows, ALT GR) on top, the shooter (A/D,
+// SPACE) below, one vehicle each.
 // The rules and the maths are in src/core/race.js; here the 3D world, the cameras and the sounds.
 import * as THREE from 'three';
 import { RACE } from '../../data/race.js';
@@ -20,15 +24,13 @@ import { play } from '../audio.js';
 import { RaceHud } from './cockpit.js';
 
 const FOV_H = 96;           // degrees across, whatever the shape of the view
-const SEAT = 2.15;          // the driver's eyes above the ground
 const COUNTDOWN = 3.6;      // seconds of "3 2 1" before GO
 const FAR = 190;            // the fog's end: billboards beyond it (or behind the camera) are not even placed
 const RACER_COLORS = ['#ffd400', '#28c2b4', '#ff2d8a', '#ff7a12', '#7d5cff'];
-const SKY = { top: '#f3b48a', bottom: '#f7c9a8', ground: '#6f8f46' }; // the sunset of the park (E1M2)
 
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
-// Many copies of one drawing standing on the field (the bales, the poplars...): one instanced mesh, each copy turned
+// Many copies of one drawing standing on the field (the bales, the poplars, the reeds...): one instanced mesh, each copy turned
 // to the camera of the view being drawn. Far fewer objects than a Billboard each, which counts in two (split
 // screen: every copy turns twice a frame) and on the Raspberry Pi.
 class BillboardSet {
@@ -63,7 +65,7 @@ class BillboardSet {
   remove() { this.mesh.removeFromParent(); this.mesh.dispose(); this.material.dispose(); }
 }
 
-// A tractor's drawing: from the side (decor/<id>), or from behind / in front (decor/<id>_back, _front; until there is
+// A vehicle's drawing: from the side (decor/<id>), or from behind / in front (decor/<id>_back, _front; until there is
 // one, the side drawing stands in).
 function tractorTexture(id, view = null) {
   const [cw, ch] = decorCanvas(id);
@@ -71,14 +73,18 @@ function tractorTexture(id, view = null) {
 }
 
 export class TractorRace {
-  constructor({ renderer, root, input, mode, bear, difficulty, callbacks }) {
+  /** @param {{ renderer: any, root: any, input: any, mode: string, bear: any, difficulty: number, callbacks: any,
+      def?: import('../core/race.js').RaceDef }} o  `def`: which race (data/race.js RACES), the tractors' by default */
+  constructor({ renderer, root, input, mode, bear, difficulty, callbacks, def = RACE }) {
     this.renderer = renderer; this.root = root; this.input = input; this.mode = mode; this.bear = bear; this.callbacks = callbacks;
+    /** @type {import('../core/race.js').RaceDef} */
+    this.def = def;
     this.diff = difficultyAt(difficulty);
-    const level = this.level = Math.max(0, Math.min(RACE.assist.length - 1, difficulty | 0));
-    this.track = buildTrack();
+    const level = this.level = Math.max(0, Math.min(def.assist.length - 1, difficulty | 0));
+    this.track = buildTrack(def);
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(SKY.top);
-    this.scene.fog = new THREE.Fog(SKY.bottom, 60, FAR);
+    this.scene.background = new THREE.Color(def.sky.top);
+    this.scene.fog = new THREE.Fog(def.sky.bottom, 60, FAR);
     this.own = []; // geometries, materials and textures made here (dispose)
     this.buildSky();
     this.buildGround();
@@ -89,18 +95,18 @@ export class TractorRace {
     // the racers: the others in front, the bears on the back row
     const players = mode === 'coop' ? 2 : 1;
     const bears = [bear, BEARS[(BEARS.indexOf(bear) + 1) % BEARS.length] || bear];
-    const bearTop = RACE.speed.bear * (this.diff.move ?? 1);
-    const others = RACE.speed.others[level];
+    const bearTop = def.speed.bear * (this.diff.move ?? 1);
+    const others = def.speed.others[level];
     this.racers = [];
-    const ais = RACE.drivers.slice(0, 4 - players);
+    const ais = def.drivers.slice(0, 4 - players);
     ais.forEach((d, i) => {
       const c = ENEMIES[d.id]?.canvas || 512, frame = view => svgTexture(`enemies/${d.id}/${d.frame.replace('_f_', `_${view}_`)}`, () => enemySprite(d.id, 'walk', 1), c, c);
-      this.racers.push(this.makeRacer({ slot: i, who: 'ai', name: d.name, tractor: d.tractor, maxSpeed: others * d.skill, seed: i, skill: d.skill,
+      this.racers.push(this.makeRacer({ slot: i, who: 'ai', name: d.name, vehicle: d.vehicle, maxSpeed: others * d.skill, seed: i, skill: d.skill,
         driverTex: { front: frame('f'), back: frame('b') } }));
     });
     for (let p = 0; p < players; p++) {
       const b = bears[p];
-      this.racers.push(this.makeRacer({ slot: ais.length + p, who: p ? 'p2' : 'p1', name: b.name.toUpperCase(), tractor: RACE.bearTractor, maxSpeed: bearTop, seed: 7 + p,
+      this.racers.push(this.makeRacer({ slot: ais.length + p, who: p ? 'p2' : 'p1', name: b.name.toUpperCase(), vehicle: def.bearVehicle, maxSpeed: bearTop, seed: 7 + p,
         driverTex: { front: svgTexture(`characters/${b.id}/walk_f_1`, () => bearCover(b, { title: false }), 512, 512), back: svgTexture(`race/bear_back_${b.id}`, () => bearBack(b), 512, 512) }, bear: b }));
     }
     this.players = this.racers.filter(r => r.who !== 'ai');
@@ -110,8 +116,8 @@ export class TractorRace {
       r.camera.rotation.order = 'YXZ';
       r.pitch = 0; r.roll = 0;
     });
-    this.assist = RACE.assist[level];
-    this.goal = RACE.laps * this.track.length;
+    this.assist = def.assist[level];
+    this.goal = def.laps * this.track.length;
 
     this.hud = new RaceHud(this); // the cockpit, the numbers and the map (src/race/cockpit.js)
 
@@ -121,25 +127,28 @@ export class TractorRace {
     this.resize();
   }
 
-  makeRacer({ slot, who, name, tractor, maxSpeed, seed, driverTex, bear = null, skill = 1 }) {
+  makeRacer({ slot, who, name, vehicle, maxSpeed, seed, driverTex, bear = null, skill = 1 }) {
     const t = createTractor(this.track, slot, { maxSpeed, seed });
-    const body = new Billboard(this.scene, { fit: DECOR[tractor]?.h || 2.4 });
-    const driver = new Billboard(this.scene, { fit: 1.15 });
-    // the three drawings of the tractor and where the driver sits in each; from the side and in front the driver
+    const body = new Billboard(this.scene, { fit: DECOR[vehicle]?.h || 2.4 });
+    const driver = new Billboard(this.scene, { fit: this.def.driverFit });
+    // the three drawings of the vehicle and where the driver sits in each; from the side and in front the driver
     // faces the camera, from behind it shows its back
-    const seats = RACE.tractors[tractor] || {};
+    const seats = this.def.vehicles[vehicle] || {};
     const views = {
-      side: { body: tractorTexture(tractor), driver: driverTex.front, seat: seats.seat || [0.45, 0.45] },
-      back: { body: tractorTexture(tractor, 'back'), driver: driverTex.back, seat: seats.back || [0.5, 0.45] },
-      front: { body: tractorTexture(tractor, 'front'), driver: driverTex.front, seat: seats.front || [0.5, 0.45] },
+      side: { body: tractorTexture(vehicle), driver: driverTex.front, seat: seats.seat || [0.45, 0.45] },
+      back: { body: tractorTexture(vehicle, 'back'), driver: driverTex.back, seat: seats.back || [0.5, 0.45] },
+      front: { body: tractorTexture(vehicle, 'front'), driver: driverTex.front, seat: seats.front || [0.5, 0.45] },
     };
     body.texture = views.side.body; driver.texture = views.side.driver;
-    return { t, who, name, tractor, body, driver, bear, skill, views, bob: Math.random() * 6, lastLap: -1 };
+    return { t, who, name, vehicle, body, driver, bear, skill, views, bob: Math.random() * 6, lastLap: -1 };
   }
+
+  /** The ground's height (the hills; 0 on the river). */
+  height(x, z) { return heightAt(x, z, this.def); }
 
   // ---------- the world ----------
   buildSky() {
-    const skyTex = paintedTexture('textures/sky_e1m2', 2048, 512, { repeat: [2, 1], color: SKY.top });
+    const sky = this.def.sky, skyTex = paintedTexture(sky.key, 2048, 512, { repeat: [2, 1], color: sky.top });
     this.sky = new THREE.Mesh(new THREE.CylinderGeometry(300, 300, 160, 48, 1, true),
       new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false, transparent: true }));
     this.sky.position.y = 40; this.sky.renderOrder = -1;
@@ -154,13 +163,13 @@ export class TractorRace {
   }
 
   // A surface following the hills: rows × cols vertices from fn(i, j) → [x, z, u, v]; shaded by the slope.
-  surface(rows, cols, fn, lift, map) {
+  surface(rows, cols, fn, lift, map, tint = 1) {
     const pos = [], uv = [], col = [], idx = [];
     const L = new THREE.Vector3(-0.5, 0.8, -0.3).normalize(), n = new THREE.Vector3();
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
-      const [x, z, u, v] = fn(i, j), y = heightAt(x, z);
-      n.set(heightAt(x - 1, z) - heightAt(x + 1, z), 2, heightAt(x, z - 1) - heightAt(x, z + 1)).normalize();
-      const shade = lin(0.66 + 0.42 * Math.max(0, n.dot(L)));
+      const [x, z, u, v] = fn(i, j), y = this.height(x, z);
+      n.set(this.height(x - 1, z) - this.height(x + 1, z), 2, this.height(x, z - 1) - this.height(x, z + 1)).normalize();
+      const shade = lin((0.66 + 0.42 * Math.max(0, n.dot(L))) * tint);
       pos.push(x, y + lift, z); uv.push(u, v); col.push(shade, shade, shade);
     }
     for (let i = 0; i < rows - 1; i++) for (let j = 0; j < cols - 1; j++) {
@@ -187,11 +196,27 @@ export class TractorRace {
   }
 
   buildGround() {
-    const f = RACE.field, pad = 80, cell = 6;
+    const def = this.def, f = def.field, banks = def.banks, pad = banks ? 14 : 80, cell = 6;
     const x0 = f.x0 - pad, z0 = f.z0 - pad, cols = Math.ceil((f.x1 - f.x0 + 2 * pad) / cell) + 1, rows = Math.ceil((f.z1 - f.z0 + 2 * pad) / cell) + 1;
-    this.surface(rows, cols, (i, j) => { const x = x0 + j * cell, z = z0 + i * cell; return [x, z, x / 6, z / 6]; }, 0, this.repeating('textures/floor_prato', 'race:prato'));
+    this.surface(rows, cols, (i, j) => { const x = x0 + j * cell, z = z0 + i * cell; return [x, z, x / 6, z / 6]; }, 0,
+      this.repeating(def.ground, `race:${def.ground}`), def.groundTint ?? 1);
+    // the river's banks: grass a little higher all round the field (four strips round the water), the poplars on it
+    if (banks) {
+      const tex = this.repeating(banks, `race:${banks}`), m = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(lin(0.95), lin(0.95), lin(0.95)) });
+      const X0 = f.x0 - pad, X1 = f.x1 + pad, Z0 = f.z0 - pad, Z1 = f.z1 + pad, far = 400;
+      for (const [ax, az, bx, bz] of [[X0 - far, Z0 - far, X1 + far, Z0], [X0 - far, Z1, X1 + far, Z1 + far], [X0 - far, Z0, X0, Z1], [X1, Z0, X1 + far, Z1]]) {
+        const w = bx - ax, d = bz - az, g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv;
+        for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * w / 6, uv.getY(k) * d / 6);
+        const mesh = new THREE.Mesh(g, m);
+        mesh.rotation.x = -Math.PI / 2; mesh.position.set((ax + bx) / 2, 0.35, (az + bz) / 2);
+        this.scene.add(mesh);
+        this.own.push(g);
+      }
+      this.own.push(m);
+      return;
+    }
     // beyond: the flat ground under the far hills
-    const g = new THREE.PlaneGeometry(2000, 2000), m = new THREE.MeshBasicMaterial({ color: SKY.ground });
+    const g = new THREE.PlaneGeometry(2000, 2000), m = new THREE.MeshBasicMaterial({ color: def.sky.ground });
     const ground = new THREE.Mesh(g, m);
     ground.rotation.x = -Math.PI / 2; ground.position.y = -6;
     this.scene.add(ground);
@@ -204,7 +229,7 @@ export class TractorRace {
     this.surface(count + 1, sides.length, (i, j) => {
       const c = samples[i % count], side = sides[j];
       return [c.x - c.tz * side, c.z + c.tx * side, (side + width / 2) / 4, (i === count ? this.track.length : c.s) / 5];
-    }, 0.12, this.repeating('textures/floor_terra_battuta', 'race:terra'));
+    }, 0.12, this.repeating(this.def.trackTexture, `race:${this.def.trackTexture}`));
   }
 
   // A chequered strip across the track, and a banner on two poles over it.
@@ -216,7 +241,7 @@ export class TractorRace {
     // on the ground
     for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
       const s0 = -sq + r * sq, s1 = s0 + sq, a = -w / 2 + k * sq, b = a + sq;
-      const P = (s, side) => { const x = c.x + c.tx * s - c.tz * side, z = c.z + c.tz * s + c.tx * side; return [x, heightAt(x, z) + 0.16, z]; };
+      const P = (s, side) => { const x = c.x + c.tx * s - c.tz * side, z = c.z + c.tz * s + c.tx * side; return [x, this.height(x, z) + 0.16, z]; };
       quad([P(s0, a), P(s1, a), P(s1, b), P(s0, b)], (r + k) % 2 ? white : black);
     }
     // the banner, 3.6 to 4.8 m up, across the track
@@ -241,19 +266,20 @@ export class TractorRace {
     this.own.push(g, m);
   }
 
-  // Bales, poplars round the field, scarecrows and flags: the levels' decor drawings, one instanced set each.
+  // Bales (buoys, rocks, reeds), poplars round the field, scarecrows and flags: the levels' decor drawings, one
+  // instanced set each. On the river the props in the water sit a little in it (`sink`), the ring on the banks.
   buildProps() {
-    const spots = {};
-    const add = (id, x, z) => (spots[id] ||= []).push({ x, z, y: heightAt(x, z) });
-    for (const b of this.track.bales) add('balla', b.x, b.z);
-    const f = RACE.field, m = 10;
-    for (let x = f.x0; x <= f.x1; x += 38) { add('pioppo', x, f.z0 - m); add('pioppo', x + 19, f.z1 + m); }
-    for (let z = f.z0 + 19; z <= f.z1; z += 38) { add('pioppo', f.x0 - m, z); add('pioppo', f.x1 + m, z - 19); }
-    for (const [x, z] of [[40, 50], [-10, 70], [85, 45]]) add('spaventapasseri', x, z);
+    const def = this.def, props = def.props, spots = {}, sink = def.sink || 0;
+    const add = (id, x, z, y = this.height(x, z) - sink) => (spots[id] ||= []).push({ x, z, y });
+    for (const b of this.track.bales) add(b.id, b.x, b.z);
+    const f = def.field, m = 10, ringY = def.banks ? 0.35 : undefined;
+    for (let x = f.x0; x <= f.x1; x += 38) { add(props.ring, x, f.z0 - m - (def.banks ? 14 : 0), ringY); add(props.ring, x + 19, f.z1 + m + (def.banks ? 14 : 0), ringY); }
+    for (let z = f.z0 + 19; z <= f.z1; z += 38) { add(props.ring, f.x0 - m - (def.banks ? 14 : 0), z, ringY); add(props.ring, f.x1 + m + (def.banks ? 14 : 0), z - 19, ringY); }
+    for (const [id, x, z] of props.extras) add(id, x, z);
     const c = this.track.samples[0];
     for (const side of [-1, 1]) for (const s of [6, -10]) {
       const off = (this.track.width / 2 + 3.2) * side;
-      add('bandierina', c.x + c.tx * s - c.tz * off, c.z + c.tz * s + c.tx * off);
+      add(props.flags, c.x + c.tx * s - c.tz * off, c.z + c.tz * s + c.tx * off, this.height(c.x, c.z));
     }
     this.props = Object.entries(spots).map(([id, points]) => {
       const [cw, ch] = decorCanvas(id);
@@ -298,6 +324,7 @@ export class TractorRace {
       if (n < this.beep) { this.beep = n; play('menu'); }
       return;
     }
+    const def = this.def;
     if (this.beep > 0) { this.beep = 0; play('launch'); this.flash = { text: 'GO!', t: this.time, color: '#7ed957' }; }
     const T = this.time;
     for (const r of this.racers) {
@@ -316,16 +343,16 @@ export class TractorRace {
           play(place === 1 ? 'cheer' : 'exit');
         }
       } else if (r.who !== 'ai' && t.lap !== r.lastLap) {
-        if (t.lap === RACE.laps - 1 && r.lastLap === RACE.laps - 2) { r.flash = { text: 'FINAL LAP!', t: T, color: '#ff2d8a' }; play('pickupBig'); }
+        if (t.lap === def.laps - 1 && r.lastLap === def.laps - 2) { r.flash = { text: 'FINAL LAP!', t: T, color: '#ff2d8a' }; play('pickupBig'); }
         r.lastLap = t.lap;
       }
     }
     if (collideTractors(this.racers.map(r => r.t)) && this.players.some(p => this.racers.some(o => o !== p && Math.hypot(o.t.x - p.t.x, o.t.z - p.t.z) < 3))) {
       if ((this.knockT || 0) < T) { play('knock'); this.knockT = T + 0.4; }
     }
-    // the engine: chug, faster with the speed
-    const fast = Math.max(...this.players.map(p => Math.abs(p.t.speed))) / RACE.speed.bear;
-    if ((this.chugT -= dt) <= 0) { play('chug'); this.chugT = 0.5 - 0.3 * Math.min(1, fast); }
+    // the engine: chug (putt-putt), faster with the speed
+    const fast = Math.max(...this.players.map(p => Math.abs(p.t.speed))) / def.speed.bear, eng = def.engine;
+    if ((this.chugT -= dt) <= 0) { play(eng.sound); this.chugT = eng.slow - (eng.slow - eng.fast) * Math.min(1, fast); }
     // the end: every bear across the line (or a long time gone by)
     if (this.endT === null && (this.players.every(p => p.t.finished !== null) || T > 360)) this.endT = T + 3;
     if (this.endT !== null && T >= this.endT) this.finish();
@@ -335,7 +362,7 @@ export class TractorRace {
   rubberBand(r) {
     const best = Math.max(...this.players.map(p => p.t.progress));
     const gap = r.t.progress - best;
-    return RACE.speed.others[this.level] * r.skill * (gap > 40 ? 0.85 : gap < -60 ? 1.08 : 1);
+    return this.def.speed.others[this.level] * r.skill * (gap > 40 ? 0.85 : gap < -60 ? 1.08 : 1);
   }
 
   finish() {
@@ -343,7 +370,7 @@ export class TractorRace {
     const order = standings(this.racers);
     const places = order.map((r, i) => ({ place: i + 1, name: r.name, who: r.who, color: r.color, time: r.t.finished }));
     const best = Math.min(...this.players.map(p => order.indexOf(p) + 1));
-    this.callbacks.onEnd({ name: RACE.name, places, place: best, laps: RACE.laps });
+    this.callbacks.onEnd({ id: this.def.id, title: this.def.title, name: this.def.name, places, place: best, laps: this.def.laps });
   }
 
   // ---------- drawing ----------
@@ -360,12 +387,14 @@ export class TractorRace {
   placeCamera(v) {
     const r = v.r, t = r.t, cam = r.camera;
     const fx = -Math.sin(t.yaw), fz = -Math.cos(t.yaw), rx = Math.cos(t.yaw), rz = -Math.sin(t.yaw);
-    const ground = heightAt(t.x, t.z);
-    const pitch = Math.atan2(heightAt(t.x + fx * 3, t.z + fz * 3) - heightAt(t.x - fx * 3, t.z - fz * 3), 6);
-    const roll = Math.atan2(heightAt(t.x + rx * 1.5, t.z + rz * 1.5) - heightAt(t.x - rx * 1.5, t.z - rz * 1.5), 3);
+    const H = (x, z) => this.height(x, z), ground = H(t.x, t.z), def = this.def;
+    // on the water the boat rocks: a slow swell, a little more with the speed
+    const wave = def.bob ? def.bob * (0.6 + 0.4 * Math.min(1, Math.abs(t.speed) / 10)) : 0, T = this.time;
+    const pitch = Math.atan2(H(t.x + fx * 3, t.z + fz * 3) - H(t.x - fx * 3, t.z - fz * 3), 6) + wave * 0.025 * Math.sin(T * 1.7 + r.bob * 0.1);
+    const roll = Math.atan2(H(t.x + rx * 1.5, t.z + rz * 1.5) - H(t.x - rx * 1.5, t.z - rz * 1.5), 3) + wave * 0.05 * Math.sin(T * 1.1);
     r.pitch += (pitch - r.pitch) * 0.15; r.roll += (roll - r.roll) * 0.15;
-    const shake = (t.bumped > 0 ? 0.08 : 0) + Math.min(1, Math.abs(t.speed) / 13) * 0.025;
-    cam.position.set(t.x - fx * 0.4, ground + SEAT + Math.sin(r.bob * 2.3) * shake, t.z - fz * 0.4);
+    const shake = (t.bumped > 0 ? 0.08 : 0) + Math.min(1, Math.abs(t.speed) / 13) * 0.025 * (def.bob ? 0.4 : 1);
+    cam.position.set(t.x - fx * 0.4, ground + def.seat + Math.sin(r.bob * 2.3) * shake + wave * 0.06 * Math.sin(T * 1.7), t.z - fz * 0.4);
     cam.rotation.set(r.pitch * 0.85 - 0.06, t.yaw, -r.roll * 0.5 + (t.bumped > 0 ? (Math.random() - 0.5) * 0.04 : 0));
     const aspect = v.w / v.h;
     cam.aspect = aspect;
@@ -373,7 +402,7 @@ export class TractorRace {
     cam.updateProjectionMatrix();
   }
 
-  // Billboards turn to the camera of this view; the tractors face the way they drive: the drawing from behind when the
+  // Billboards turn to the camera of this view; the vehicles face the way they drive: the drawing from behind when the
   // camera follows one, from in front when it comes the other way, from the side otherwise.
   placeBillboards(v) {
     const yaw = v.r.t.yaw, cfx = -Math.sin(yaw), cfz = -Math.cos(yaw), crx = Math.cos(yaw), crz = -Math.sin(yaw);
@@ -388,9 +417,9 @@ export class TractorRace {
       const view = r.views[away > 0.72 ? 'back' : away < -0.72 ? 'front' : 'side'];
       r.body.texture = view.body; r.driver.texture = view.driver;
       r.body.flip = view === r.views.side && fx * crx + fz * crz < 0;
-      const y = heightAt(t.x, t.z) + Math.abs(Math.sin(r.bob * 3)) * 0.05 * Math.min(1, Math.abs(t.speed) / 5);
+      const y = this.height(t.x, t.z) - (this.def.sink || 0) + (this.def.bob ? Math.sin(r.bob * 0.7) * 0.06 : Math.abs(Math.sin(r.bob * 3)) * 0.05 * Math.min(1, Math.abs(t.speed) / 5));
       r.body.place(t.x, y, t.z, yaw);
-      // the driver sits just behind the drawing (the tractor hides the legs), at the seat
+      // the driver sits just behind the drawing (the vehicle hides the legs), at the seat
       const across = (view.seat[0] - 0.5) * r.body.width * (r.body.flip ? -1 : 1);
       r.driver.place(t.x + cfx * 0.25 + crx * across, y + r.body.height * (1 - r.body.foot) * view.seat[1], t.z + cfz * 0.25 + crz * across, yaw);
     }

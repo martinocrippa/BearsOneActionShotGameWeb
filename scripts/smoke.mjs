@@ -182,6 +182,63 @@ check(spade.weapon === 'vanga', 'the winner holds the golden spade');
 check(spade.out === spade.of && spade.of > 1, `the spade knocks out everyone in front (${spade.out}/${spade.of})`);
 console.log('race', JSON.stringify({ door: opened, spade }));
 
+// E1M7: dropped into the boat on the bank → BOAT RACE?, won, the pacifier blaster on three opponents
+await game(() => { window.__orsi.startLevel(6, 'piccolo', 'solo', 1, null); });
+await page.waitForSelector('button[data-v="go"]', { timeout: 20000 });
+await page.click('button[data-v="go"]');
+await wait(1500);
+await game(() => {
+  const g = window.__orsi.game, p = g.player, b = g.decor.filter(d => d.id === 'barca').sort((a, c) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(c.x - p.x, c.z - p.z))[0];
+  p.sleep.god = true; Object.assign(p, { x: b.x + 3, z: b.z + 4, y: b.y || 0, yaw: 0.35 });
+});
+await wait(1200);
+await shot('16-boat-sign');
+await game(() => {
+  const g = window.__orsi.game, p = g.player, b = g.decor.filter(d => d.id === 'barca').sort((a, c) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(c.x - p.x, c.z - p.z))[0];
+  Object.assign(p, { x: b.x, z: b.z, y: (b.y || 0) + b.top + 0.6, vy: 0 });
+});
+await page.waitForSelector('button[data-v="go"]', { timeout: 20000 }); // standing in the boat asks
+check(await page.evaluate(() => document.body.innerText.includes('BOAT RACE?')), 'the boat asks "BOAT RACE?"');
+await shot('16b-boat-ask');
+await page.click('button[data-v="go"]');
+await page.waitForSelector('button[data-v="go"]', { timeout: 20000 });
+await shot('16c-boat-card');
+await page.click('button[data-v="go"]');
+await page.waitForFunction(() => window.__orsi.race && window.__orsi.race.time > 0.3, null, { timeout: 60000 });
+check(await game(() => window.__orsi.race.def.id) === 'boats', 'the boat runs the boat race');
+await page.keyboard.down('Space');
+await page.waitForFunction(() => window.__orsi.race.time > 4, null, { timeout: 60000 });
+await shot('17-boat-race');
+check(await game(() => window.__orsi.race.players[0].t.speed) > 3, 'SPACE drives the boat');
+await page.keyboard.down('ArrowLeft'); await wait(2500); await page.keyboard.up('ArrowLeft');
+await wait(1200);
+await shot('17b-boat-reeds');
+await page.keyboard.up('Space');
+check(await game(() => window.__orsi.race.players[0].t.offTrack), 'the boat can leave the deep water');
+await game(() => { const r = window.__orsi.race; for (const x of r.racers) x.t.finished = null; r.players[0].t.finished = r.time; r.finish(); });
+await page.waitForSelector('button[data-v="level"]', { timeout: 20000 });
+await shot('18-boat-result');
+await page.click('button[data-v="level"]');
+await wait(1500);
+const blaster = await game(() => {
+  const g = window.__orsi.game, p = g.player;
+  const near = g.enemies.filter(e => !e.out && !e.def.fly && !e.def.boss).slice(0, 3);
+  // three opponents in a row 5 m in front of the bear (on its floor), the pacifiers fired twice
+  near.forEach((e, i) => { e.x = p.x - Math.sin(p.yaw) * 5 + Math.cos(p.yaw) * (i - 1) * 1.1; e.z = p.z - Math.cos(p.yaw) * 5 - Math.sin(p.yaw) * (i - 1) * 1.1; e.y = p.y; e.hp = Math.min(e.hp, 60); });
+  return { weapon: p.weapon, of: near.length, ids: near.map(e => g.enemies.indexOf(e)) };
+});
+await wait(200);
+await game(() => { const g = window.__orsi.game; g.player.cooldown = 0; g.tryFire(1 / 60); });
+await wait(150);
+await shot('19-pacifier-fire');
+for (let k = 0; k < 4; k++) { await game(() => { const g = window.__orsi.game; g.player.cooldown = 0; g.tryFire(1 / 60); }); await wait(500); }
+await wait(800);
+const asleep = await game(ids => ids.filter(i => window.__orsi.game.enemies[i].out).length, blaster.ids);
+await shot('19b-pacifier-asleep');
+check(blaster.weapon === 'sparaciucci', 'the winner holds the pacifier blaster');
+check(asleep >= 2, `the pacifiers put the group to sleep (${asleep}/${blaster.of})`);
+console.log('boats', JSON.stringify({ blaster, asleep }));
+
 console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no errors');
 if (errors.length) process.exitCode = 1;
 await browser.close();

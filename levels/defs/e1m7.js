@@ -17,6 +17,8 @@ export default {
     { x: 23, z: 22, text: 'FIND THE LANTERN!', to: 'lanterna' },
     { x: 59, z: 41, text: 'LANTERN DOOR', to: 'door:lanterna' },
     { x: 47, z: 15, text: 'EXIT', to: 'exit' },
+    // next to the boat on the bank (b, south-west, by the reeds): jumped into, it asks for the BOAT RACE (data/race.js)
+    { x: 21, z: 39, text: 'JUMP IN THE BOAT!' },
   ],
   legend: {
     ...FOREST,

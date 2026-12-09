@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Barca di legno vista da davanti, con la prua">
+<g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
+
+  <path d="M236 304 C236 288 276 288 276 304 L272 330 L240 330 Z" fill="#FF7A12" stroke-width="5"/>
+  <path d="M110 350 C180 336 332 336 402 350 L392 366 C330 354 182 354 120 366 Z" fill="#6B4226" stroke-width="5"/>
+  <path d="M120 366 C182 354 330 354 392 366 C380 424 318 470 256 488 C194 470 132 424 120 366 Z" fill="#8B5A36" stroke-width="6"/>
+  <path d="M132 392 C180 410 230 420 256 456 M380 392 C332 410 282 420 256 456 M150 428 C190 444 226 452 252 480 M362 428 C322 444 286 452 260 480" fill="none" stroke-width="3"/>
+  <path d="M126 384 C190 396 232 408 256 436 C280 408 322 396 386 384" fill="none" stroke="#E3262B" stroke-width="7"/>
+  <path d="M256 332 L256 488" fill="none" stroke-width="16"/><path d="M256 334 L256 486" fill="none" stroke="#C8A06A" stroke-width="8"/>
+  <circle cx="256" cy="330" r="11" fill="#9C968A" stroke-width="4"/>
+  <path d="M104 344 C180 330 332 330 408 344 L402 356 C330 344 182 344 110 356 Z" fill="#C8A06A" stroke-width="5"/>
+  <path d="M300 466 l8.4 -14 M313 466 l8.4 -14 M326 466 l8.4 -14 M339 466 l8.4 -14 M352 466 l8.4 -14" fill="none" stroke-width="2"/>
+  <path d="M178 486 C200 470 226 476 240 470 L256 488 L272 470 C286 476 312 470 334 486 C300 496 212 496 178 486 Z" fill="#F4F7FB" stroke-width="4"/>
+  <path d="M40 492 C140 484 372 496 472 488" fill="none" stroke-width="3"/><path d="M70 502 q14 -8 28 0 M410 500 q14 -8 28 0 M230 504 q14 -8 28 0" fill="none" stroke="#4F8FB8" stroke-width="4"/></g>
+</svg>
