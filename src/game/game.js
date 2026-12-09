@@ -2,7 +2,7 @@
 // Screens (pause, buonanotte, report…) are handled by main.js through the callbacks.
 import * as THREE from 'three';
 import { parseLevel, CELL, cellCenter } from '../core/level.js';
-import { slide, floorUnder, topUnder, ceilingOver, cellAtWorld, isSolid, lineOfSight, GRAVITY, STEP_HEIGHT, HEAD_ROOM } from '../core/physics.js';
+import { slide, floorUnder, topUnder, ceilingOver, cellAtWorld, isSolid, lineOfSight, STEP_HEIGHT, stepVertical, HEAD_ROOM } from '../core/physics.js';
 import { createSleep, addSleep, napTaken, faceFor } from '../core/sleep.js';
 import { createCheatReader } from '../core/cheats.js';
 import { encodePassword } from '../core/password.js';
@@ -56,7 +56,7 @@ export class Game {
     const start = this.level.start;
     this.player = {
       x: start.x, z: start.z, y: start.y, vy: 0, yaw: 0, pitch: 0, r: 0.35, eye: bear.eyeHeight,
-      onGround: true, jumpHeld: false, cooldown: 0, bob: 0, hurtT: 0, grinT: 0, fireFaceT: 0, shakeT: 0, pushT: 0, sink: 0, inMud: false, mudFlashT: 0,
+      onGround: true, jumpHeld: false, jumpBuf: 0, airT: 0, cooldown: 0, bob: 0, hurtT: 0, grinT: 0, fireFaceT: 0, shakeT: 0, pushT: 0, sink: 0, inMud: false, mudFlashT: 0,
       weapons: [...START_WEAPONS], weapon: 'fionda', infinite: false, keys: new Set(), backpack: false,
       ammo: Object.fromEntries(Object.entries(AMMO).map(([k, a]) => [k, a.start])),
       sleep: createSleep(), boots: 0, trapT: 0, trapKind: null, vx: 0, vz: 0, charge: 0,
@@ -275,17 +275,7 @@ export class Game {
     const floor = Math.max(floorUnder(this.level, p.x, p.z, p.r * 0.6), roof);
     p.onTop = roof > -Infinity && p.y <= roof + 0.05 ? roof : null;
     const ceil = ceilingOver(this.level, p.x, p.z, p.r * 0.6);
-    if (mv.jump && !p.jumpHeld && p.onGround) { p.vy = JUMP_SPEED * Math.sqrt(this.bear.jump); p.onGround = false; play('whoosh'); }
-    p.jumpHeld = mv.jump;
-    if (p.y > floor + 0.001 || p.vy > 0) {
-      p.vy -= GRAVITY * dt;
-      p.y += p.vy * dt;
-      if (p.y + p.eye + 0.15 > ceil) { p.y = ceil - p.eye - 0.15; p.vy = Math.min(0, p.vy); }
-      if (p.y <= floor) { p.y = floor; p.vy = 0; p.onGround = true; } else p.onGround = false;
-    } else {
-      p.y += (floor - p.y) * Math.min(1, dt * 18);
-      p.vy = 0; p.onGround = true;
-    }
+    if (stepVertical(p, mv.jump, JUMP_SPEED * Math.sqrt(this.bear.jump), floor, ceil, dt)) play('whoosh');
 
     // Mud and water: the bear sinks to the knees (lower view, weapon lower), it squelches at every step and a
     // band covers the bottom of the screen. Sleepy floors (mud) flash lightly, like DOOM's toxic slime.

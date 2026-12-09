@@ -7,6 +7,43 @@ export const GRAVITY = 22;
 export const JUMP_SPEED = 7.4; // times √(the bear's jump): about 1.25 m up (1.7 m for the jumpiest bear)
 export const BODY_HEIGHT = 1.4; // a ceiling lower than feet + this stops you
 export const HEAD_ROOM = 1.9; // over a car roof: the tallest bear's eyes + a margin, or it cannot stand there
+// Forgiving jumps (the children pressed JUMP a moment too early and the press was lost):
+export const JUMP_BUFFER = 0.15; // a press this long before landing still jumps, on landing
+export const COYOTE_TIME = 0.1; // this long after leaving the floor (off an edge, down a step) it still jumps
+
+/**
+ * One step of the bear's vertical motion: jumping, gravity, landing, the head against the ceiling, the smooth walk up
+ * a step. The fall is integrated exactly (constant gravity), so the jump is as high at 30 fps as at 144 and as high
+ * as `jumpHeight` in reach.js says.
+ * @param {{ y: number, vy: number, eye: number, onGround: boolean, jumpHeld?: boolean, jumpBuf?: number, airT?: number }} p
+ * @param {boolean} jump JUMP held now
+ * @param {number} jumpSpeed take-off speed
+ * @param {number} floor height under the feet (floor or roof)
+ * @param {number} ceil lowest ceiling over the bear (Infinity under the sky)
+ * @param {number} dt
+ * @returns {boolean} it took off in this step
+ */
+export function stepVertical(p, jump, jumpSpeed, floor, ceil, dt) {
+  if (jump && !p.jumpHeld) p.jumpBuf = JUMP_BUFFER;
+  p.jumpHeld = jump;
+  let jumped = false;
+  if ((p.jumpBuf ?? 0) > 0 && (p.onGround || (p.airT ?? 0) < COYOTE_TIME)) {
+    p.vy = jumpSpeed; p.onGround = false; p.jumpBuf = 0; p.airT = Infinity; jumped = true;
+  }
+  p.jumpBuf = Math.max(0, (p.jumpBuf ?? 0) - dt);
+  if (p.y > floor + 0.001 || p.vy > 0) {
+    const v0 = p.vy;
+    p.vy -= GRAVITY * dt;
+    p.y += (v0 + p.vy) * 0.5 * dt;
+    if (p.y + p.eye + 0.15 > ceil) { p.y = ceil - p.eye - 0.15; p.vy = Math.min(0, p.vy); }
+    if (p.y <= floor) { p.y = floor; p.vy = 0; p.onGround = true; } else p.onGround = false;
+  } else {
+    p.y += (floor - p.y) * Math.min(1, dt * 18);
+    p.vy = 0; p.onGround = true;
+  }
+  if (p.onGround) p.airT = 0; else p.airT = (p.airT ?? 0) + dt;
+  return jumped;
+}
 
 export function isSolid(cell) {
   if (!cell) return true;
