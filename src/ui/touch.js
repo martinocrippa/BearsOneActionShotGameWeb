@@ -3,8 +3,22 @@
 // the game's own input (src/game/input.js) reads it like a real key and nothing else changes.
 // Shown only on a touch screen and only while something is being played (a level, the race, SWEET SHOT); a real key
 // hides them (a tablet with a keyboard), a touch brings them back. Held upright, a note asks to turn the screen.
+// While playing, the page can't be zoomed (pinch or double tap), as in La Favorita; menus and pause still zoom.
 
 const TOUCH = typeof window !== 'undefined' && (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches);
+
+// No zoom while playing: touch-action none on the page (class nozoom, style.css), the viewport capped at scale 1
+// (Android), and Safari's gesture events cancelled (Safari ignores user-scalable=no). Lifted again in menus and pause.
+const viewport = typeof document !== 'undefined' ? document.querySelector('meta[name="viewport"]') : null;
+const freeViewport = viewport?.getAttribute('content') ?? '';
+let noZoom = false;
+function setNoZoom(on) {
+  if (on === noZoom) return;
+  noZoom = on;
+  document.documentElement.classList.toggle('nozoom', on);
+  viewport?.setAttribute('content', on ? `${freeViewport}, maximum-scale=1, user-scalable=no` : freeViewport);
+}
+if (TOUCH) for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, e => { if (noZoom) e.preventDefault(); });
 
 function send(type, code) {
   const key = code === 'Space' ? ' ' : code.startsWith('Arrow') || code === 'Enter' || code === 'Escape' ? code : code.slice(3).toLowerCase();
@@ -84,7 +98,9 @@ function createTouch() {
   const weapon = /** @type {HTMLElement} */ (root.querySelector('.weapon'));
   let wasOn = false;
   const tick = () => {
-    const on = !keyboard && playing();
+    const live = playing();
+    setNoZoom(live);
+    const on = !keyboard && live;
     if (!on && wasOn) { setArrows(new Set()); } // the menu came up with a finger still on the pad
     wasOn = on;
     root.classList.toggle('show', on);

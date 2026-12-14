@@ -325,6 +325,7 @@ kbd { display: inline-block; font: 400 clamp(16px, 2.4vh, 22px)/1 var(--title); 
 }
 
 /* ---- touch buttons (src/ui/touch.js): phones and tablets only, while playing ---- */
+html.nozoom, html.nozoom body { touch-action: none; overscroll-behavior: none; } /* no pinch or double-tap zoom in play */
 .touch { position: absolute; inset: 0; z-index: 11; pointer-events: none; display: none; --t: min(17vmin, 104px); --low: calc(var(--hud-h) + 10px); }
 .touch.show { display: block; }
 .touch.nohud { --low: 14px; }
