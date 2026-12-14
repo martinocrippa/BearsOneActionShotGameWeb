@@ -80,7 +80,7 @@ export const WEAPONS = {
   },
   // The golden spade, the TRACTOR RACE's prize for the winner (data/race.js `prizes`): the paw's swipe, much stronger.
   // It reaches further, sweeps wider and knocks out everyone in its arc (`sweep`), flinging them away (`push`, the
-  // paw's is 4). `label` = the HUD's word under ∞. `race`: not carried by the password (its 13 characters are
+  // paw's is 4). `label` = the HUD's word under ∞. `race`: not carried by the password (its 6 characters are
   // full; the saves keep it, and a race wins it again).
   vanga: {
     slot: 0, bonus: true, race: true, name: 'Vanga d\'oro', label: 'SPADE', ammo: null, cooldown: 0.6,

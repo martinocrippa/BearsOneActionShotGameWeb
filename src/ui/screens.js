@@ -154,7 +154,7 @@ export function createScreens(root) {
 
     code(error = '') {
       const p = show(`<div class="doom-menu"><h2 class="menu-title">PASSWORD</h2>
-        <input class="code-input" maxlength="15" autocomplete="off" spellcheck="false" aria-label="Password" placeholder="XXXX-XXXX-XXXXX">
+        <input class="code-input" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Password" placeholder="XXX-XXX">
         ${error ? '<p class="err">WRONG PASSWORD</p>' : ''}
         <nav class="menu-list">${item('ok', 'GO')}${back}</nav></div>`, 'menu', (e, done) => {
         if (e.code === 'Enter' && document.activeElement?.classList.contains('code-input')) { done('ok'); return false; }

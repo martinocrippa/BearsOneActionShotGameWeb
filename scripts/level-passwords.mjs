@@ -1,6 +1,6 @@
 // Prints a password for the start of every level, one per bear, to type in PASSWORD in the menu (a level code
 // in the 90s way). The bear starts with 3 pillows, the weapons lying in the levels before (the main way: the
-// secret E1M9 only counts for itself) with half their sweets, at the difficulty given
+// secret E1M9 only counts for itself) with half their sweets (every password gives that), at the difficulty given
 // (default: the menu's, It Tickles).
 // The codes change when the password tables change (src/core/password.js): print them again then.
 // Usage: node scripts/level-passwords.mjs [difficulty 0-3]
@@ -9,7 +9,7 @@ import { parseLevel } from '../src/core/level.js';
 import { encodePassword } from '../src/core/password.js';
 import { LIVES } from '../src/core/sleep.js';
 import { ITEMS } from '../data/items.js';
-import { AMMO, START_WEAPONS, WEAPONS } from '../data/weapons.js';
+import { START_WEAPONS } from '../data/weapons.js';
 import { BEARS } from '../data/bears.js';
 import { DIFFICULTIES, DEFAULT_DIFFICULTY } from '../data/difficulty.js';
 import { DEFS } from '../levels/defs.js';
@@ -29,10 +29,6 @@ console.log(`Difficulty: ${DIFFICULTIES[difficulty]?.name ?? difficulty}`);
 console.log(['Level', ...BEARS.map(b => b.name)].join(' | '));
 DEFS.forEach((d, i) => {
   const weapons = [...new Set([...START_WEAPONS, ...before.get(i).flatMap(j => weaponsIn(DEFS[j]))])];
-  const ammo = Object.fromEntries(Object.entries(AMMO).map(([k, a]) => {
-    const owned = Object.entries(WEAPONS).some(([id, w]) => w.ammo === k && weapons.includes(id));
-    return [k, owned ? Math.max(a.start, a.max / 2) : a.start];
-  }));
-  const codes = BEARS.map(b => encodePassword({ level: i, bear: b.id, difficulty, lives: LIVES, checkpoint: -1, backpack: false, weapons, ammo }));
+  const codes = BEARS.map(b => encodePassword({ level: i, bear: b.id, difficulty, lives: LIVES, checkpoint: -1, backpack: false, weapons }));
   console.log([`${d.id} ${d.name}`, ...codes].join(' | '));
 });

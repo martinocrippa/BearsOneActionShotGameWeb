@@ -71,19 +71,19 @@ Nei menu bastano frecce, `INVIO` e `ESC`.
 
 ### Password dei livelli
 
-Si scrivono in **PASSWORD** nel menu: si parte da quel livello a difficoltà *It Tickles*, con 3 cuscini e le armi dei livelli prima.
+Si scrivono in **PASSWORD** nel menu: si parte da quel livello a difficoltà *It Tickles*, con 3 cuscini e le armi dei livelli prima. La password della pausa ha la stessa forma (6 caratteri): ogni arma riparte con metà dei dolci.
 
 | Livello | Orsa | Piccolo | Grande |
 | --- | --- | --- | --- |
-| E1M1 The Clearing | `BF4Q-GSVG-BBHLN` | `BQRZ-69SK-HSDG4` | `B3G9-WQQN-N99CJ` |
-| E1M2 Increa Park | `CNTT-HK5N-T4R84` | `CZJ4-723R-3LN44` | `C98D-XHZV-84KZJ` |
-| E1M3 The Pitch in the Rain | `DWLX-96S6-8G75J` | `D798-2MRB-FX4ZQ` | `FJZJ-Q4PF-MGZXG` |
-| E1M4 School at Dawn | `F6C4-FTJ4-4C674` | `GG3C-6BG7-9T36D` | `GRQM-VRFC-HCX22` |
-| E1M5 Break Time | `HD47-CN9K-VCQTQ` | `HPSG-357N-3TMPX` | `H2HQ-SL5R-9CJLD` |
-| E1M6 The Castle | `JMVB-N6XP-HF44D` | `JXKL-FMVS-NWZ24` | `J88T-54SW-VFVV4` |
-| E1M7 The River | `KVMF-L2N5-9FNPS` | `K7BP-CHL9-GWKK8` | `LHZX-3XKD-NFGJJ` |
-| E1M8 The Stadium | `L5DK-7F78-FFV9J` | `MF3T-WV6C-LWR5X` | `MQQ5-NC4G-SFNZX` |
-| E1M9 Snowy Peaks (segreto) | `NC5L-237D-Z9X7J` | `NNSV-RJ5H-7RT3X` | `NZH6-HZ3M-D9QZ8` |
+| E1M1 The Clearing | `BD9-VVW` | `BM4-XRF` | `BVW-2MX` |
+| E1M2 Increa Park | `CDK-6HJ` | `CMD-8C2` | `CT7-98K` |
+| E1M3 The Pitch in the Rain | `DCV-GPL` | `DLP-JK4` | `DTJ-LGM` |
+| E1M4 School at Dawn | `FB6-QCM` | `FKZ-R75` | `FSS-T4N` |
+| E1M5 Break Time | `GBG-ZVS` | `GJ9-3RC` | `GR4-5MT` |
+| E1M6 The Castle | `G9Q-9PX` | `HJL-CLH` | `HRF-FGZ` |
+| E1M7 The River | `H83-J72` | `JHV-L4J` | `JQP-NX3` |
+| E1M8 The Stadium | `J8C-T2F` | `KG6-WVW` | `KPZ-ZSK` |
+| E1M9 Snowy Peaks (segreto) | `K7M-3V3` | `LGG-5RL` | `LN9-7M4` |
 
 ## Privacy
 

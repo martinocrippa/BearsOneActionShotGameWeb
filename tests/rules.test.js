@@ -55,7 +55,7 @@ test('password round-trips the progress and rejects typos', () => {
     ammo: { caramelle: 120, confetti: 20, gelatina: 300, gumball: 80 },
   };
   const code = encodePassword(save);
-  assert.match(code, /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{5}$/);
+  assert.match(code, /^[A-Z0-9]{3}-[A-Z0-9]{3}$/);
   const back = decodePassword(code.toLowerCase());
   assert.equal(back.bear, 'piccolo');
   assert.equal(back.lives, 2);
@@ -63,11 +63,15 @@ test('password round-trips the progress and rejects typos', () => {
   assert.equal(back.checkpoint, 1);
   assert.deepEqual(back.weapons, save.weapons);
   assert.equal(back.backpack, true);
-  assert.ok(Math.abs(back.ammo.caramelle - 120) <= 15);
-  assert.ok(Math.abs(back.ammo.gumball - 80) <= 22);
-  assert.equal(back.ammo.gelatina, 300);
-  const typo = code.replace(/^./, c => (c === 'B' ? 'C' : 'B'));
-  assert.equal(decodePassword(typo), null);
+  // the sweets: half the maximum for the weapons owned, the start amount for the others
+  assert.equal(back.ammo.caramelle, 100);
+  assert.equal(back.ammo.gumball, 150);
+  assert.equal(back.ammo.liquirizie, 0);
+  // a typo almost always gives WRONG PASSWORD (a 5-bit checksum: about 1 in 70 slips through)
+  const A = 'BCDFGHJKLMNPQRSTVWXZ23456789', clean = code.replace('-', '');
+  let typos = 0, caught = 0;
+  for (let i = 0; i < clean.length; i++) for (const c of A) if (c !== clean[i]) { typos++; if (!decodePassword(clean.slice(0, i) + c + clean.slice(i + 1))) caught++; }
+  assert.ok(caught / typos > 0.95, `${caught}/${typos} typos caught`);
   assert.equal(decodePassword('ciao'), null);
 });
 

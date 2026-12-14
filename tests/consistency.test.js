@@ -22,10 +22,14 @@ test('the password carries every bear, weapon and sweet of data/ (its tables are
     const back = decodePassword(encodePassword(save));
     assert.ok(back, `password for ${bear.id}`);
     assert.equal(back.bear, bear.id);
-    // (the race's prize, the golden spade, stays out: the 13 characters are full)
+    // (the races' prizes stay out: the 6 characters are full)
     const carried = Object.keys(WEAPONS).filter(k => !WEAPONS[k].race);
     assert.deepEqual([...back.weapons].sort(), carried.sort(), 'a new weapon needs a bit in src/core/password.js');
-    for (const [k, a] of Object.entries(AMMO)) assert.equal(back.ammo[k], a.max, `ammo ${k}: same maximum in src/core/password.js`);
+    // the sweets are not carried: half the maximum for every weapon owned
+    for (const [k, a] of Object.entries(AMMO)) {
+      const owned = carried.some(w => WEAPONS[w].ammo === k);
+      assert.equal(back.ammo[k], owned ? Math.max(a.start, a.max / 2) : a.start, `ammo ${k}`);
+    }
   }
   const start = decodePassword(encodePassword({ level: 0, bear: BEARS[0].id, difficulty: 1, lives: 3, checkpoint: -1, weapons: [], ammo: {} }));
   for (const w of START_WEAPONS) assert.ok(start.weapons.includes(w), `${w} is always owned`);
